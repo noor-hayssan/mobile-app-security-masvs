@@ -1,0 +1,63 @@
+=== docker compose ps ===
+time="2026-12-02T17:56:47+01:00" level=warning msg="C:\\Users\\Haissan Nour\\projects\\mobile-app-security-masvs\\application\\damn-vulnerable-bank\\BackendServer\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME                    IMAGE               COMMAND                  SERVICE   CREATED         STATUS         PORTS
+backendserver-api-1     backendserver-api   "docker-entrypoint.s…"   api       6 minutes ago   Up 5 minutes   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+backendserver-mysql-1   mysql:8.0.21        "docker-entrypoint.s…"   mysql     6 minutes ago   Up 6 minutes   3306/tcp, 33060/tcp
+
+=== API logs (last 30 lines) ===
+Note: ECONNREFUSED at startup = API started before MySQL was ready; it restarted and connected.
+time="2026-12-02T17:56:47+01:00" level=warning msg="C:\\Users\\Haissan Nour\\projects\\mobile-app-security-masvs\\application\\damn-vulnerable-bank\\BackendServer\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+api-1  | (node:19) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
+api-1  | 
+api-1  | > damn-vulnerable-bank@1.1.0 start /home/node/dvba
+api-1  | > node ./bin/www
+api-1  | 
+api-1  | (node:19) UnhandledPromiseRejectionWarning: SequelizeConnectionRefusedError: connect ECONNREFUSED 172.18.0.2:3306
+api-1  |     at ConnectionManager.connect (/home/node/dvba/node_modules/sequelize/lib/dialects/mysql/connection-manager.js:116:17)
+api-1  |     at process._tickCallback (internal/process/next_tick.js:68:7)
+api-1  | (node:19) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). (rejection id: 1)
+api-1  | (node:19) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
+api-1  | 
+api-1  | > damn-vulnerable-bank@1.1.0 start /home/node/dvba
+api-1  | > node ./bin/www
+api-1  | 
+api-1  | (node:19) UnhandledPromiseRejectionWarning: SequelizeConnectionRefusedError: connect ECONNREFUSED 172.18.0.2:3306
+api-1  |     at ConnectionManager.connect (/home/node/dvba/node_modules/sequelize/lib/dialects/mysql/connection-manager.js:116:17)
+api-1  |     at process._tickCallback (internal/process/next_tick.js:68:7)
+api-1  | (node:19) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). (rejection id: 1)
+api-1  | (node:19) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
+api-1  | 
+api-1  | > damn-vulnerable-bank@1.1.0 start /home/node/dvba
+api-1  | > node ./bin/www
+api-1  | 
+api-1  | Executing (default): CREATE TABLE IF NOT EXISTS `beneficiaries` (`id` INTEGER auto_increment , `account_number` INTEGER NOT NULL, `beneficiary_account_number` INTEGER NOT NULL, `approved` TINYINT(1) NOT NULL DEFAULT false, PRIMARY KEY (`id`)) ENGINE=InnoDB;
+api-1  | Executing (default): SHOW INDEX FROM `beneficiaries` FROM `dvba`
+api-1  | Executing (default): CREATE TABLE IF NOT EXISTS `transactions` (`id` INTEGER auto_increment , `from_account` INTEGER NOT NULL, `to_account` INTEGER NOT NULL, `amount` INTEGER NOT NULL, PRIMARY KEY (`id`)) ENGINE=InnoDB;
+api-1  | Executing (default): SHOW INDEX FROM `transactions` FROM `dvba`
+api-1  | Executing (default): CREATE TABLE IF NOT EXISTS `users` (`id` INTEGER auto_increment , `username` VARCHAR(255) NOT NULL UNIQUE, `password` VARCHAR(255) NOT NULL, `account_number` INTEGER NOT NULL UNIQUE, `balance` INTEGER NOT NULL DEFAULT 10000, `is_admin` TINYINT(1) NOT NULL DEFAULT false, PRIMARY KEY (`id`)) ENGINE=InnoDB;
+api-1  | Executing (default): SHOW INDEX FROM `users` FROM `dvba`
+api-1  | >>>>> Server suprises on port :3000
+
+=== HTTP check ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0   0     0   0     0     0     0  --:--:-- --:--:-- --:--:--     0100   139 100   139   0     0 22575     0  --:--:-- --:--:-- --:--:-- 23166HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 139
+Date: Wed, 02 Dec 2026 16:56:47 GMT
+Connection: keep-alive
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /</pre>
+</body>
+</html>
+
