@@ -22,6 +22,7 @@ public class CurrencyRates extends AppCompatActivity {
             WebView vulnerable =(WebView) findViewById(R.id.loads);
             WebSettings webSettings = vulnerable.getSettings();
             webSettings.setJavaScriptEnabled(true);
+            webSettings.setDomStorageEnabled(true);
             vulnerable.setWebChromeClient(new WebChromeClient());
             WebViewClientImpl webViewClient = new WebViewClientImpl(this);
             vulnerable.setWebViewClient(webViewClient);
@@ -32,6 +33,7 @@ public class CurrencyRates extends AppCompatActivity {
             WebView vulnerable =(WebView) findViewById(R.id.loads);
             WebSettings webSettings = vulnerable.getSettings();
             webSettings.setJavaScriptEnabled(true);
+            webSettings.setDomStorageEnabled(true);
             vulnerable.setWebChromeClient(new WebChromeClient());
             WebViewClientImpl webViewClient = new WebViewClientImpl(this);
             vulnerable.setWebViewClient(webViewClient);
