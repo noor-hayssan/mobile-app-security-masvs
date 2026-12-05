@@ -2,7 +2,15 @@
 buildscript {
     repositories {
         google()
+        mavenCentral()
         jcenter()
+        maven {
+            url "https://maven.aliyun.com/repository/jcenter"
+            content {
+                includeGroup "com.hanks"
+                includeGroup "com.android.volley"
+            }
+        }
     }
     dependencies {
         classpath "com.android.tools.build:gradle:4.0.1"
@@ -16,7 +24,15 @@ buildscript {
 allprojects {
     repositories {
         google()
+        mavenCentral()
         jcenter()
+        maven {
+            url "https://maven.aliyun.com/repository/jcenter"
+            content {
+                includeGroup "com.hanks"
+                includeGroup "com.android.volley"
+            }
+        }
     }
 }
 
