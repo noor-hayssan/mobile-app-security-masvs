@@ -1,0 +1,13 @@
+Warning: --sbom has been deprecated in favor of -L
+Starting filesystem walk for root: C:\
+Scanned C:\Users\REDACTED\dvbank-android.cdx.json file and found 54 packages
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 1.8221ms elapsed, 1.8221ms wall time
+
+Total 1 package affected by 1 known vulnerability (0 Critical, 0 High, 1 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+1 vulnerability can be fixed.
+
++-------------------------------------+------+-----------+-----------------------------------------------+---------+---------------+-----------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                                       | VERSION | FIXED VERSION | SOURCE                                        |
++-------------------------------------+------+-----------+-----------------------------------------------+---------+---------------+-----------------------------------------------+
+| https://osv.dev/GHSA-cm6r-892j-jv2g | 6.1  | Maven     | com.google.android.gms:play-services-basement | 17.0.0  | 18.0.2        | C:/Users/REDACTED/dvbank-android.cdx.json |
++-------------------------------------+------+-----------+-----------------------------------------------+---------+---------------+-----------------------------------------------+
