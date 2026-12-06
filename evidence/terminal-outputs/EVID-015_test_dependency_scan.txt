@@ -1,0 +1,12 @@
+Starting filesystem walk for root: C:\
+Scanned C:\Users\REDACTED\dvbank-instrumented.cdx.json file and found 14 packages
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 1.0022ms elapsed, 1.0022ms wall time
+
+Total 1 package affected by 1 known vulnerability (0 Critical, 0 High, 1 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+1 vulnerability can be fixed.
+
++-------------------------------------+------+-----------+-------------+---------+---------------+----------------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE     | VERSION | FIXED VERSION | SOURCE                                             |
++-------------------------------------+------+-----------+-------------+---------+---------------+----------------------------------------------------+
+| https://osv.dev/GHSA-269g-pwp5-87pp | 4.4  | Maven     | junit:junit | 4.12    | 4.13.1        | C:/Users/REDACTED/dvbank-instrumented.cdx.json |
++-------------------------------------+------+-----------+-------------+---------+---------------+----------------------------------------------------+
