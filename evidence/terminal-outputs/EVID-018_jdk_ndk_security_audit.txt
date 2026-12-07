@@ -1,0 +1,144 @@
+EVID-018 - JDK and Android NDK Security Audit
+================================================
+
+1. TOOLCHAIN INVENTORY
+
+Java: Eclipse Temurin 8u514-b01
+Javac: 1.8.0_514
+Android NDK: r21 (21.0.6113669)
+Clang: 9.0.8
+LLVM: 9.0.8svn
+LLD: 9.0.8
+Android target SDK: 29
+
+2. NATIVE BUILD SECURITY CONFIGURATION
+
+Generated Debug compilation commands were reviewed
+for arm64-v8a, armeabi-v7a, x86 and x86_64.
+
+Observed compiler flags:
+-D_FORTIFY_SOURCE=2
+-fstack-protector-strong
+-Werror=format-security
+-Wformat
+-fPIC
+-O0
+
+FORTIFY is configured, but its effective coverage
+has not been fully demonstrated.
+
+Original APK native libraries:
+- NX enabled across all eight libraries.
+- Full RELRO across all eight libraries.
+- Stack canary symbols detected in all four
+  libfrida-check.so variants.
+- Stack canary symbols detected in the x86 and
+  armeabi-v7a libtool-checker.so variants.
+- Absence of symbols does not conclusively establish
+  absence of protection.
+
+3. LLVM SECURITY ADVISORY REVIEW
+
+GHSA-p57v-c3wj-w37w:
+No direct libc++ dependency or relevant symbols
+identified in the original APK native libraries.
+Static inclusion cannot be conclusively excluded.
+
+GHSA-hrx2-grgx-9vhg:
+No applicable clang-linker-wrapper scenario identified.
+
+GHSA-wh65-j229-6wfp:
+No applicable ARM CMSE scenario identified.
+
+GHSA-34gr-6c7h-cc93:
+Test advisory, not a security vulnerability.
+
+4. CVE REVIEW
+
+CVE-2020-0306:
+Potential stack protection weakness.
+Applicability to the installed compiler undetermined.
+
+CVE-2024-31852:
+ARM link register preservation issue.
+The examined ARM32 Frida detection function saves
+and restores the return address.
+No corresponding defect identified in that function.
+Compiler-wide applicability remains undetermined.
+
+CVE-2026-13574:
+Disputed LLVM bitcode processing vulnerability.
+Explicitly affected versions: 22.1.0 through 22.1.6.
+No tracked .bc or .ll files identified.
+Applicability to LLVM 9.0.8 undetermined.
+
+CVE-2026-13573:
+Disputed LLVM ValueSymbolTable stack buffer overflow.
+Explicitly affected versions: 22.1.0 through 22.1.6.
+Applicability to LLVM 9.0.8 undetermined.
+
+CVE-2023-52750:
+ARM64 big-endian assembler defect.
+Both original ARM64 native libraries were verified
+as AArch64 little-endian ELF binaries.
+Not applicable to the examined libraries.
+
+CVE-2023-46049:
+Disputed llvm-lto NULL pointer dereference.
+LLVM 15.0.0 explicitly mentioned.
+No -flto flags or direct llvm-lto references found
+in the examined Debug build configuration.
+Applicability to LLVM 9.0.8 undetermined.
+
+CVE-2015-3027:
+Stack protection weakness reported in Apple Xcode
+versions earlier than 6.3.
+Applicability to Android NDK Clang undetermined.
+
+5. MLIR VULNERABILITY REVIEW
+
+CVE-2023-29942 - Segmentation fault
+CVE-2023-29941 - Segmentation fault
+CVE-2023-29939 - Segmentation fault
+CVE-2023-29935 - Assertion failure
+CVE-2023-29934 - Segmentation fault
+CVE-2023-29933 - Segmentation fault
+CVE-2023-29932 - Segmentation fault
+CVE-2023-26924 - Disputed segmentation fault
+
+No MLIR executables identified in the inspected
+NDK binary directory.
+
+No MLIR references identified in the examined
+Debug compilation and build configuration files.
+
+No exploitation scenario identified.
+Applicability to LLVM 9.0.8 remains undetermined.
+
+6. REMEDIATION PLAN
+
+- Upgrade the Android NDK to a supported version.
+- Modernize the compatible Android build toolchain.
+- Rebuild native libraries for all supported ABIs.
+- Reassess native binary security protections.
+- Perform functional and security regression tests.
+
+7. LIMITATIONS
+
+This document summarizes manual advisory reviews
+and observed terminal results.
+
+The advisory review is not exhaustive.
+Release build configurations were not fully examined.
+Original APK compiler provenance is not established.
+Absence of references does not prove component absence.
+JDK security advisory coverage is not exhaustive.
+
+No successful exploitation was demonstrated.
+No security correction was implemented during this audit.
+
+Sources:
+https://www.cve.org/
+https://nvd.nist.gov/
+https://github.com/llvm/llvm-security-repo/security/advisories/
+https://source.android.com/docs/security/bulletin
