@@ -1,0 +1,115 @@
+EVID-021 - Native Libraries Security Audit
+==========================================
+
+1. SCOPE
+
+Original APK: dvba.apk
+Baseline: baseline-original
+
+Native libraries identified:
+- libfrida-check.so
+- libtool-checker.so
+
+Architectures:
+- arm64-v8a
+- armeabi-v7a
+- x86
+- x86_64
+
+Eight native binaries were examined.
+
+2. LIBRARY ORIGIN
+
+libfrida-check.so:
+Application-specific native Frida detection.
+Source available in frida-check.c.
+
+libtool-checker.so:
+Associated with RootBeer version 0.0.8.
+
+Comparison with the RootBeer AAR showed matching
+binary sizes across all four architectures.
+
+Binary differences were located outside the
+loaded regions in the examined comparisons.
+
+Strong evidence of common origin, but exact
+binary provenance is not fully established.
+
+3. NATIVE BINARY HARDENING
+
+All eight native binaries:
+- Non-executable stack (NX).
+- Full RELRO.
+- No writable and executable segments identified.
+- Debug symbols stripped.
+
+Stack canary indicators:
+
+Architecture    libfrida-check    libtool-checker
+arm64-v8a       Present           Not detected
+armeabi-v7a     Present           Present
+x86             Present           Present
+x86_64          Present           Not detected
+
+FORTIFY-related symbols were not detected
+in the eight original native binaries.
+
+Absence of these symbols does not establish
+that compiler protections were disabled.
+
+4. SENSITIVE STRINGS
+
+No identifiable hardcoded credentials or
+cryptographic secrets were found during the
+targeted native string analysis.
+
+Identified strings relate primarily to:
+- Localhost communication.
+- Frida detection.
+- RootBeer JNI functions.
+- Diagnostic logging.
+
+The string analysis is not exhaustive.
+
+5. NATIVE FRIDA DETECTION
+
+Source file: frida-check.c
+
+The native function checks TCP connectivity
+to localhost (127.0.0.1) on port 27042.
+
+Confirmed implementation weaknesses:
+- Detection limited to a single TCP port.
+- No verification of the listening service identity.
+- Connection failures interpreted as absence of Frida.
+- Socket descriptor not explicitly closed.
+
+Potential consequences:
+- False positive or false negative detection.
+- Resource leakage during repeated execution.
+
+The x86_64 disassembly confirmed the source logic.
+Imported functions were examined for the other
+three architectures.
+
+No successful runtime bypass was demonstrated.
+
+6. RECOMMENDED CORRECTIONS
+
+- Improve native detection reliability.
+- Ensure proper socket resource cleanup.
+- Review and update RootBeer dependency.
+- Preserve native binary hardening protections.
+- Validate protections across supported architectures.
+
+7. LIMITATIONS
+
+Full instruction-level analysis was limited to x86_64.
+Exact original compiler provenance remains unknown.
+Native string and symbol searches are not exhaustive.
+
+No exploitable memory corruption was demonstrated.
+No native security correction was implemented.
+
+Dynamic validation remains necessary.
