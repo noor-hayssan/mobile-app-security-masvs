@@ -1,0 +1,161 @@
+EVID-023 - Android Static Security Analysis Summary
+====================================================
+
+1. SCOPE
+
+Application: Damn Vulnerable Bank
+Original APK: dvba.apk
+Source baseline: baseline-original
+Laboratory platform: Android 10, API 29
+
+2. ANALYSIS METHODOLOGY
+
+- APK inspection and decompilation using JADX.
+- Android manifest and permission analysis.
+- Java source code inspection.
+- Network security configuration analysis.
+- Cryptographic implementation review.
+- Authentication and session management review.
+- Native binary and source code inspection.
+- APK signature verification.
+- Dependency vulnerability scanning.
+- Build toolchain security review.
+- Firebase and external service configuration review.
+
+3. SUPPORTING EVIDENCE
+
+EVID-013: Android dependency vulnerability scan.
+EVID-014: Build dependency vulnerability scan.
+EVID-015: Test dependency vulnerability scan.
+EVID-016: Gradle security advisory audit.
+EVID-017: Gradle embedded components scan.
+EVID-018: JDK and NDK security audit.
+EVID-019: Firebase security audit.
+EVID-020: Android complementary security audit.
+EVID-021: Native libraries security audit.
+EVID-022: Android protections security audit.
+
+4. CONFIRMED STATIC SECURITY FINDINGS
+
+F-01: Cleartext network communication.
+HTTP is permitted and used in the laboratory.
+
+F-02: Weak cryptographic implementation.
+Repeating XOR with a hardcoded key and Base64.
+
+F-03: Sensitive token storage.
+Access token stored without application-level encryption.
+
+F-04: Sensitive information logging.
+Authentication token and decrypted responses logged.
+
+F-05: Incomplete local session cleanup.
+Logout does not explicitly remove the stored token.
+
+F-06: Insecure WebView URL handling.
+Deep link URL loaded without explicit validation.
+
+F-07: Permissive backup configuration.
+Application backup enabled without explicit exclusions.
+
+F-08: Input validation defects.
+Incorrect string comparison and missing numeric
+conversion error handling.
+
+F-09: Native detection implementation weaknesses.
+Limited Frida detection and missing socket cleanup.
+
+F-10: Protection-related control-flow weakness.
+Execution can continue after finish() is called.
+
+F-11: Vulnerable dependency versions.
+Known advisory matches documented in EVID-013
+through EVID-017.
+
+These findings describe observed implementation
+weaknesses and affected component versions.
+
+Runtime exploitability and final severity
+require additional validation.
+
+5. POTENTIAL SECURITY FINDINGS
+
+P-01: Unauthorized access through exported activities.
+P-02: Session reuse after logout or password reset.
+P-03: Insufficient server-side biometric enforcement.
+P-04: Sensitive data extraction through Android backup.
+P-05: Sensitive information retained in Volley cache.
+P-06: Unauthorized WebView content execution.
+P-07: Insufficient server-side input validation.
+P-08: Root, Frida and debugger detection bypass.
+P-09: Tapjacking and overlay-related risks.
+P-10: Sensitive clipboard or recent-screen exposure.
+P-11: External service configuration risks.
+P-12: Exploitability of vulnerable dependencies.
+
+These hypotheses require further investigation.
+No successful exploitation is claimed.
+
+6. SECURITY HARDENING OPPORTUNITIES
+
+H-01: Restrict trust in user-installed certificates.
+H-02: Protect sensitive screens against capture.
+H-03: Improve runtime application integrity checks.
+H-04: Strengthen native detection reliability.
+H-05: Modernize Android dependencies.
+H-06: Modernize the build toolchain.
+H-07: Remove unnecessary Firebase components.
+H-08: Improve native binary hardening where applicable.
+H-09: Review obsolete Android platform compatibility.
+H-10: Improve dependency integrity verification.
+
+Hardening opportunities are not automatically
+classified as confirmed vulnerabilities.
+
+External service testing requires authorization.
+
+7. NEXT VALIDATION STEPS
+
+Backend and source code review:
+- Authentication and authorization.
+- Session and token lifecycle.
+- Database and transaction security.
+- Server-side input validation.
+- Cryptographic implementation.
+- Backend dependencies and Docker configuration.
+
+Dynamic security validation:
+- Network communication and data confidentiality.
+- Local storage, logs, cache and backup.
+- Authentication and session management.
+- Exported activities and WebView behavior.
+- Biometric and transaction security.
+- Application resilience and integrity.
+- Authorized external service verification.
+
+8. CLASSIFICATION AND REMEDIATION
+
+Each finding requires:
+- Supporting evidence.
+- Confirmed or potential status.
+- Impact and severity assessment.
+- Verified OWASP MASVS and MASTG references.
+- Remediation decision.
+- Before and after validation.
+
+9. LIMITATIONS
+
+Static analysis does not establish runtime exploitability.
+Targeted searches are not exhaustive.
+Original APK private storage inspection was blocked.
+External service security remains unverified.
+Dependency advisory matches require impact assessment.
+
+No complete OWASP MASVS compliance is claimed.
+No security remediation has been completed at this stage.
+
+The Currency Rates correction was functional,
+not a security remediation.
+
+Final classification requires backend review
+and dynamic security testing.
