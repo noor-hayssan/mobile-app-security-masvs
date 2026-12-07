@@ -1,0 +1,148 @@
+EVID-022 - Android Protections Security Audit
+==============================================
+
+1. SCOPE
+
+Original APK: dvba.apk
+Source baseline: baseline-original
+
+Reviewed components:
+- RootUtil.java
+- EmulatorDetectortest.java
+- MainActivity.java
+- Dashboard.java
+- FridaCheckJNI.java
+- AndroidManifest.xml
+- app/build.gradle
+- proguard-rules.pro
+
+2. ROOT DETECTION
+
+RootUtil implements three detection mechanisms:
+- Android build tags containing test-keys.
+- Known su executable paths.
+- Execution of /system/xbin/which su.
+
+Root detection is invoked in MainActivity
+and Dashboard.
+
+Detection reliability remains to be validated
+during dynamic security testing.
+
+3. EMULATOR DETECTION
+
+EmulatorDetectortest implements a scoring mechanism
+based on device properties, graphics information
+and known emulator-related filesystem paths.
+
+MainActivity displays a warning when an emulator
+is detected.
+
+Emulator detection does not explicitly terminate
+application execution.
+
+This behavior is not a confirmed security exploit.
+
+4. DEBUGGER DETECTION
+
+MainActivity checks debugger connectivity
+and application debuggable flags.
+
+Detected conditions trigger warning messages
+without explicitly terminating execution.
+
+The installed original APK does not expose
+the DEBUGGABLE application flag.
+
+5. FRIDA DETECTION
+
+FridaCheckJNI loads libfrida-check.so.
+
+MainActivity invokes the native detection function.
+When Frida is detected, finish() is called.
+
+Native implementation weaknesses are documented
+separately in EVID-021.
+
+6. PROTECTION COVERAGE
+
+MainActivity implements root, emulator,
+debugger and Frida detection.
+
+Dashboard implements root detection.
+
+No equivalent direct protection checks were
+identified in ViewBalance or SendMoney.
+
+MainActivity calls finish() after root or Frida
+detection without an immediate return statement.
+
+This is a confirmed control-flow weakness.
+Actual protection bypass remains unverified.
+
+7. APPLICATION INTEGRITY
+
+No explicit application signature verification
+or runtime integrity verification was identified
+in the targeted source searches.
+
+Release build configuration enables minification.
+The custom ProGuard rules file contains comments
+without additional application-specific rules.
+
+Absence of explicit integrity checks represents
+a potential hardening opportunity, not proof
+of successful application tampering.
+
+8. APK SIGNATURE VERIFICATION
+
+Original APK verification using apksigner
+with Android API level 29:
+
+- Verification successful.
+- APK Signature Scheme v1: false.
+- APK Signature Scheme v2: true.
+- APK Signature Scheme v3: false.
+- Number of signers: 1.
+- Public key algorithm: RSA.
+- Public key size: 2048 bits.
+
+Signer certificate SHA-256:
+0d770dd2df7f63e949e8ca87b7e97ba6827762e289bd281679910609568acdde
+
+The APK declares minimum SDK level 21.
+Signature Scheme v2 requires Android 7.0 (API 24).
+
+This represents a potential compatibility issue
+rather than a confirmed security vulnerability.
+
+9. SIGNING SECRETS
+
+No signing keystore or private key files were
+identified in the targeted baseline searches.
+
+No explicit signing passwords were identified
+in the reviewed configuration files.
+
+These searches are not exhaustive.
+
+10. RECOMMENDED CORRECTIONS
+
+- Correct protection-related control flow.
+- Review protection coverage across activities.
+- Improve detection reliability.
+- Review runtime integrity protection.
+- Preserve release signing and minification.
+- Validate protections through dynamic testing.
+
+11. LIMITATIONS
+
+Signature verification confirms APK integrity
+under the tested verification conditions,
+not the trustworthiness of its publisher.
+
+No successful protection bypass or application
+tampering was demonstrated.
+
+No security correction was implemented.
+Dynamic validation remains necessary.
