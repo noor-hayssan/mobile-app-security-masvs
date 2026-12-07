@@ -1,0 +1,59 @@
+GRADLE SECURITY ADVISORY REVIEW
+Audit date: 2026-12-07
+Project: Damn Vulnerable Bank
+Gradle version: 6.1.1
+Environment: Windows / Git Bash
+Source: https://github.com/gradle/gradle/security/advisories
+Total unique advisories reviewed: 29
+
+FORMAT:
+GHSA | Severity | Assessment | Finding
+
+GHSA-3cfg-jpcr-gfp3 | Critical | NOT AFFECTED | Version catalog injection affects newer Gradle versions.
+GHSA-99wf-vhq9-wm2x | High | NO SCENARIO IDENTIFIED | TestKit temporary directory issue; Windows excluded by advisory.
+GHSA-7f7r-77ff-fr6f | High | NO SCENARIO IDENTIFIED | Dependency verification and SNAPSHOT conditions not observed.
+GHSA-4mf6-7pm2-6wm8 | High | NO SCENARIO IDENTIFIED | No SFTP repositories configured.
+GHSA-35pj-rg5r-8rpv | High | POTENTIAL | Daemon registry race; observed Windows ACLs restrict access.
+GHSA-gqrr-4j89-5267 | High | NO SCENARIO IDENTIFIED | No malicious registry configuration or registry file found in Git history.
+GHSA-pcp8-98xm-c6pr | High | POTENTIAL | Stale daemon address impersonation; exploitation not tested.
+GHSA-j5m7-59rp-24f5 | High | POTENTIAL | TLS failure repository fallback; multiple repositories and no dependency verification.
+GHSA-xwqc-3h47-hg64 | High | POTENTIAL | Daemon deserialization before authentication; zero matching connection errors found.
+GHSA-mvvg-497x-hmj8 | High | POTENTIAL | Unauthenticated worker connections; exploitation not tested.
+GHSA-57jm-8cq8-3rhh | Moderate | CONFIRMED | Environment variable logging detected in three daemon log files. No matching sensitive variable names detected by limited search.
+GHSA-mqwm-5m85-gmcv | High | POTENTIAL | Repository fallback after repeated connection failures.
+GHSA-w78c-w6vf-rw82 | High | POTENTIAL | Repository fallback after hostname resolution failure.
+GHSA-465q-w4mf-4f4r | High | NOT AFFECTED | Gradle 8.12 specific issue.
+GHSA-43r3-pqhv-f7h9 | Low | NO SCENARIO IDENTIFIED | No tracked symbolic links detected.
+GHSA-mrff-q8qj-xvg8 | Moderate | NO SCENARIO IDENTIFIED | No relevant direct XML processing configuration detected.
+GHSA-2h6c-rv6q-494v | Moderate | POTENTIAL | Dependency cache path traversal; malicious repository scenario not tested.
+GHSA-84mw-qh6q-v842 | Moderate | NO SCENARIO IDENTIFIED | No relevant TAR usage detected in inspected project files.
+GHSA-c724-3xg7-g3hf | Moderate | NOT AFFECTED | Affected versions start at Gradle 6.2.
+GHSA-j6wc-xfg8-jx2j | Moderate | NOT AFFECTED | Affected versions start at Gradle 6.2.
+GHSA-9pf5-88jw-3qgr | Moderate | NOT AFFECTED | Affected versions start at Gradle 6.2.
+GHSA-6j2p-252f-7mw8 | High | CONFIRMED | Vulnerable eval command present in gradlew. Exploitation not demonstrated.
+GHSA-fp8h-qmr5-j4c8 | Moderate | NO SCENARIO IDENTIFIED | No direct TextResourceFactory usage detected.
+GHSA-jvmj-rh6q-x395 | High | NO SCENARIO IDENTIFIED | No pluginManagement repository filtering configuration.
+GHSA-j45w-qrgf-25vm | Moderate | CONFIRMED | Bundled Apache Ant 1.10.7 is affected. Exploitation not demonstrated.
+GHSA-89qm-pxvm-p336 | High | NO SCENARIO IDENTIFIED | Windows excluded by advisory.
+GHSA-ww7h-4fx5-8c2j | Moderate | NO SCENARIO IDENTIFIED | No relevant GnuPG signing configuration detected.
+GHSA-mrm8-42q4-6rm7 | Low | NOT AFFECTED | Fixed in Gradle 6.0.
+GHSA-4cwg-f7qc-6r95 | Critical | NOT AFFECTED | Fixed in Gradle 5.6.
+
+REMEDIATION PLAN
+- Upgrade Gradle and its compatible Android build toolchain.
+- Regenerate the Gradle Wrapper using a patched version.
+- Remove obsolete dependency repositories where possible.
+- Configure dependency integrity verification.
+- Protect daemon logs and review possible credential exposure.
+- Rebuild and perform functional regression tests.
+- Reassess remaining advisories after modernization.
+
+LIMITATIONS
+Confirmed findings refer to observed vulnerable code,
+affected components or vulnerable logging behavior.
+Successful exploitation has not been demonstrated.
+Negative searches do not establish absence of compromise.
+Local and external configurations were not exhaustively inspected.
+No malicious repository or daemon attack was reproduced.
+No security remediation has been completed at this stage.
+This review concerns build tooling, not APK vulnerabilities.
