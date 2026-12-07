@@ -1,0 +1,139 @@
+EVID-019 - Firebase and External Services Security Audit
+=======================================================
+
+1. FIREBASE CONFIGURATION
+
+The original repository contains:
+DamnVulnerableBank/app/google-services.json
+
+Configuration fields identified:
+- Project number and project ID
+- Firebase database URL
+- Cloud storage bucket
+- Mobile SDK application ID
+- Android package name
+- OAuth client ID
+- Google API key
+
+Configuration values are intentionally omitted.
+The presence of these identifiers does not establish
+a security vulnerability.
+
+2. EMBEDDED DEPENDENCIES
+
+Original APK dependency metadata:
+
+firebase-auth-interop: 19.0.0
+firebase-auth: 19.4.0
+firebase-common: 19.3.0
+firebase-components: 16.0.0
+play-services-base: 17.1.0
+play-services-basement: 17.0.0
+play-services-tasks: 17.0.0
+
+Google Services Gradle plugin: 4.3.3
+
+play-services-basement 17.0.0 is affected by
+CVE-2022-2390 (GHSA-cm6r-892j-jv2g).
+See EVID-013 for the dependency vulnerability audit.
+
+Exploitation within DVBank has not been demonstrated.
+
+3. SOURCE CODE ANALYSIS
+
+RegisterBank.java contains:
+- An import of FirebaseAuth.
+- An unused FirebaseAuth variable.
+
+Registration uses the Node.js backend endpoint:
+POST /api/user/register
+
+No explicit Firebase authentication calls identified.
+No direct Firebase Database, Storage, Messaging or
+Analytics references identified in reviewed Java
+and XML files.
+
+No Firebase or Google service references identified
+in the reviewed backend files.
+
+4. RUNTIME OBSERVATIONS
+
+Observed Logcat messages:
+
+FirebaseApp: com.google.firebase.auth.FirebaseAuth
+is not linked. Skipping initialization.
+
+FirebaseApp: com.google.firebase.crash.FirebaseCrash
+is not linked. Skipping initialization.
+
+FirebaseInitProvider: FirebaseApp initialization successful
+
+Automatic Firebase initialization was observed.
+External network communication was not verified.
+
+5. SECRET AND CONFIGURATION REVIEW
+
+No matching private key, OAuth client secret or
+service account markers identified in searched files.
+
+No matching sensitive key or credential filenames
+identified in the original repository.
+
+No Firebase security rules or deployment
+configuration files identified.
+
+These searches do not establish the complete
+absence of secrets.
+
+6. EXTERNAL SERVICES
+
+https://www.xe.com/
+
+XE is explicitly referenced in CurrencyRates.java.
+WebView and deep link security will be assessed
+during dynamic application testing.
+
+Android testing documentation URLs were also found
+in example test files.
+
+7. SECURITY CLASSIFICATION
+
+Confirmed observations:
+- Firebase configuration embedded in the project.
+- Automatic Firebase initialization.
+- Metadata identifying an affected dependency.
+
+Potential risks:
+- Unnecessary third-party dependencies.
+- Unnecessary external service initialization.
+- Possible external communications.
+
+Undetermined:
+- Remote Firebase security rules.
+- Google API key restrictions.
+- Remote database and storage permissions.
+- Actual automatic external network communications.
+
+8. REMEDIATION PLAN
+
+- Verify that Firebase is unnecessary.
+- Remove unused Firebase dependencies.
+- Remove Google Services plugin and configuration
+  if no remaining functionality requires them.
+- Rebuild and inspect the dependency inventory.
+- Verify removal of affected dependencies.
+- Retest all nine banking features.
+- Assess external communications during dynamic testing.
+
+9. LIMITATIONS
+
+No active security testing against third-party
+Firebase or Google infrastructure was performed.
+
+Remote permissions remain unknown.
+APK metadata does not prove that every dependency
+class survived application optimization.
+
+No successful exploitation was demonstrated.
+No security correction was implemented during
+this audit.
