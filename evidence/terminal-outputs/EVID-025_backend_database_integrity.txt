@@ -1,0 +1,39 @@
+*************************** 1. row ***************************
+       Table: users
+Create Table: CREATE TABLE `users` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(100) NOT NULL,
+  `password` varchar(1024) NOT NULL,
+  `account_number` int DEFAULT NULL,
+  `balance` int NOT NULL DEFAULT '10000',
+  `is_admin` tinyint(1) DEFAULT '0',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`),
+  UNIQUE KEY `account_number` (`account_number`)
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: transactions
+Create Table: CREATE TABLE `transactions` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `from_account` int NOT NULL,
+  `to_account` int NOT NULL,
+  `amount` int NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: beneficiaries
+Create Table: CREATE TABLE `beneficiaries` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `account_number` int NOT NULL,
+  `beneficiary_account_number` int NOT NULL,
+  `approved` tinyint(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+negative_balances	null_accounts	null_admin_flags	invalid_amounts
+0	0	0	0
+orphan_transactions
+0
+orphan_beneficiaries
+0
+duplicate_beneficiary_groups
+0
