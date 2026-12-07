@@ -1,0 +1,193 @@
+EVID-020 - Android Complementary Security Audit
+================================================
+
+1. HARDCODED SECRETS
+
+EncryptDecrypt.java:6
+static public String secret = "amazing";
+
+Confirmed:
+- Hardcoded cryptographic key.
+- Repeating XOR encryption.
+- Base64 encoding does not provide confidentiality.
+
+No additional matching hardcoded secrets identified
+in the targeted Java source searches.
+
+2. SCREEN CAPTURE PROTECTION
+
+No explicit FLAG_SECURE or equivalent protection
+identified in the reviewed application source.
+
+Sensitive screens were captured during baseline
+functional testing.
+
+Classification: recommended security hardening.
+Recent application previews remain untested.
+
+3. ANDROID BACKUP
+
+AndroidManifest.xml:
+android:allowBackup="true"
+
+Installed package flags include ALLOW_BACKUP.
+No explicit backup exclusion rules identified.
+
+Classification: confirmed risky configuration.
+Actual sensitive data extraction remains unverified.
+
+4. LOCAL STORAGE AND SESSION MANAGEMENT
+
+BankLogin.java:89-90:
+Access token and login state stored in SharedPreferences.
+
+The token has no additional application-level encryption.
+MODE_PRIVATE provides Android application isolation.
+
+Dashboard.java:
+Logout changes isloggedin to false without removing
+the stored access token.
+
+ResetPassword.java:
+Login state is reset without explicit token removal.
+
+Runtime inspection using run-as was blocked:
+run-as: package not debuggable
+
+Actual token retention and server-side token validity
+remain to be tested dynamically.
+
+5. NETWORK SECURITY
+
+AndroidManifest.xml permits cleartext traffic.
+
+network_security_config.xml:
+- cleartextTrafficPermitted=true
+- User-installed certificates trusted
+- System certificates trusted
+
+The laboratory backend uses HTTP.
+The backend URL is configurable through MainActivity.
+
+BankLogin sends credentials using repeating XOR
+and Base64 encoding.
+
+No custom TLS validation or certificate pinning
+identified in the reviewed source.
+
+Actual network interception remains unverified.
+
+6. SENSITIVE LOGGING
+
+BankLogin.java:88:
+Authentication access token logged.
+
+PendingBeneficiary.java:66:
+Complete decrypted response logged.
+Successful responses contain account numbers,
+beneficiary account numbers and approval IDs.
+
+SendMoney.java:99:
+Complete decrypted transfer response logged.
+Exact response sensitivity requires backend review.
+
+MainActivity.java:140:
+Decrypted hardcoded sample logged.
+
+EmulatorDetectortest.java:142:
+Device and graphics environment information logged.
+
+Runtime Logcat exposure remains to be verified.
+
+7. PASSWORD INPUT PROTECTION
+
+All five password fields use textPassword:
+- Login
+- Registration
+- Old password
+- New password
+- Password confirmation
+
+Actual keyboard behavior remains unverified.
+
+8. CACHE AND TEMPORARY FILES
+
+Volley disk cache identified during APK analysis.
+
+No explicit sensitive request cache disabling
+identified in Android application source.
+
+No explicit Cache-Control or no-store instructions
+identified in reviewed backend JavaScript files.
+
+Actual sensitive cache contents remain unverified.
+
+9. CLIPBOARD
+
+No explicit clipboard manipulation or custom
+copy restrictions identified.
+
+No confirmed vulnerability.
+Runtime behavior remains unverified.
+
+10. TAPJACKING
+
+No explicit overlay touch filtering identified
+in reviewed application source.
+
+Potential risk.
+Android platform protections and biometric
+authentication must be considered during testing.
+
+11. INTERPROCESS COMMUNICATION
+
+No additional matching IPC mechanisms identified
+in reviewed application source.
+
+Previously identified attack surfaces:
+- Exported ViewBalance activity
+- Exported SendMoney activity
+- CurrencyRates deep link
+
+Third-party components were reviewed separately.
+
+12. INPUT VALIDATION
+
+ApproveBeneficiary.java:45:
+Integer.parseInt used without explicit handling
+of NumberFormatException in the examined method.
+
+SendMoney.java:75-76:
+Integer.parseInt used for destination account
+and transfer amount.
+
+Confirmed code defects:
+- Incorrect string reference comparison.
+- Missing explicit numeric conversion error handling.
+- Request construction continues after invalid input.
+- No explicit positive amount check in examined method.
+
+Potential consequences:
+- Application crashes.
+- Invalid transfer requests.
+- Invalid beneficiary approval requests.
+
+Backend acceptance and financial impact remain
+unverified.
+
+13. LIMITATIONS
+
+Targeted static searches are not exhaustive.
+Absence of search results does not prove absence
+of a vulnerability.
+
+The original APK is not debuggable.
+Direct private storage inspection was unsuccessful.
+
+No successful exploitation was demonstrated
+during these complementary checks.
+
+No security correction was implemented.
+
+All unresolved security hypotheses must be
+evaluated during backend and dynamic analysis.
