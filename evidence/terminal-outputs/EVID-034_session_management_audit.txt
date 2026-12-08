@@ -1,0 +1,36 @@
+EVID-034 - Session Management Security Audit
+
+1. Dynamic observations
+- Profile access after logout: confirmed.
+- Dashboard accessible without reauthentication.
+- Welcome screen reported after closing and reopening the app.
+- Screenshot reference: EVID-033.
+
+2. Android source code review
+- Dashboard.java: logout does not remove the session token.
+- Previous dashboard activity is not explicitly closed.
+- MainActivity.java: startup relies on a local login flag.
+
+3. Backend source code review
+- Token signature verification is present.
+- Administrator authorization checks are present.
+- Token expiration is not configured during issuance.
+- No revocation check identified in the reviewed middleware.
+- Previous static evidence: EVID-027 and EVID-031.
+
+4. Assessment
+- Logout failure: confirmed.
+- Provisional severity: High.
+- Server-side token invalidation: not dynamically verified.
+- Root cause supported by source code review.
+
+5. Remediation objectives
+- Clear authentication data on logout.
+- Close previous authenticated screens.
+- Enforce session expiration and server-side revocation.
+- Require valid authentication for protected screens.
+
+6. Validation status
+- Baseline observations documented.
+- Security corrections pending.
+- Post-remediation regression tests pending.
