@@ -1,0 +1,105 @@
+EVID-031 - Backend static security analysis summary
+Audit date: 2026-12-08
+Scope: Damn Vulnerable Bank backend
+
+=== 1. Confirmed weaknesses ===
+
+ID | Severity | Finding | Evidence
+B-01 | High | Plaintext password storage | EVID-024
+B-02 | High | Excessive MySQL account privileges | EVID-026
+B-03 | High | Hardcoded database credentials | EVID-027
+B-04 | Critical | Hardcoded JWT signing secret | EVID-027
+B-05 | High | Missing JWT expiration | EVID-027
+B-06 | High | Insecure XOR data protection | EVID-027
+B-07 | High | Unencrypted HTTP communication | EVID-030
+B-08 | Medium | Backend running as root | EVID-028
+B-09 | High | Outdated and vulnerable components | EVID-029
+B-10 | Medium | Internal stack trace disclosure | EVID-030
+B-11 | High | Plaintext passwords in runtime logs | EVID-030
+B-12 | High | Missing explicit authentication rate limiting | EVID-030
+
+=== 2. Potential vulnerabilities requiring validation ===
+
+BP-01 | SQL injection in transfer operations
+BP-02 | Negative transfer amounts
+BP-03 | Concurrent transfers and inconsistent balances
+BP-04 | JWT reuse after logout or password change
+BP-05 | Missing server-side biometric enforcement
+BP-06 | Database integrity constraints
+BP-07 | Concurrent beneficiary creation
+BP-08 | Insufficient input validation
+BP-09 | Exploitability of vulnerable dependencies
+BP-10 | Sensitive response caching
+BP-11 | PDF generation security risks
+BP-12 | Additional application error disclosure
+BP-13 | Predictable account numbers
+BP-14 | Request-driven resource exhaustion
+
+=== 3. Security hardening measures ===
+
+BH-01 | Relevant HTTP security headers
+BH-02 | Remove X-Powered-By header
+BH-03 | Correct HTTP response status codes
+BH-04 | Docker network restrictions
+BH-05 | File and volume permissions
+BH-06 | Container resource limits
+BH-07 | Container healthchecks
+BH-08 | Container privilege restrictions
+BH-09 | Dependency integrity and reproducibility
+BH-10 | Strict JWT verification parameters
+
+=== 4. Classification summary ===
+
+Confirmed weaknesses: 12
+Potential vulnerabilities: 14
+Hardening measures: 10
+Total tracked items: 36
+
+=== 5. Supporting evidence ===
+
+EVID-024 - Plaintext password storage
+EVID-025 - Database integrity
+EVID-026 - Database privileges
+EVID-027 - Hardcoded secrets
+EVID-028 - Docker infrastructure
+EVID-029 - Dependencies and runtime components
+EVID-030 - HTTP and communication security
+
+=== 6. Remediation priorities ===
+
+Priority 1:
+Authentication, authorization, credentials, JWT security,
+transport security and financial transaction integrity.
+
+Priority 2:
+Dependency modernization, database integrity, sensitive logging,
+input validation, error handling and rate limiting.
+
+Priority 3:
+Infrastructure hardening, HTTP headers, permissions,
+resource limits and operational improvements.
+
+=== 7. Validation requirements ===
+
+Preserve the original baseline.
+Perform controlled before-and-after security tests.
+Correct confirmed weaknesses at their root cause.
+Validate potential vulnerabilities before claiming exploitation.
+Repeat dependency and container image scans.
+Perform complete functional regression testing.
+Maintain separate remediation commits.
+Consolidate overlapping Android and backend findings.
+
+=== 8. Audit limitations ===
+
+Severity ratings are provisional.
+Confirmed weaknesses do not imply demonstrated exploitation.
+Scanner findings are not equivalent to exploitable vulnerabilities.
+Rate limiting tests covered five valid failed login attempts.
+Authenticated response caching remains unverified.
+Individual CVE applicability remains partially unresolved.
+Temporary file inspection was limited.
+MASVS mapping requires official control verification.
+No complete MASVS compliance is claimed.
+No security remediation has been performed during this audit.
+
