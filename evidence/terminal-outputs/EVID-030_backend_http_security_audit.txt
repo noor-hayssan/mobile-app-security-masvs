@@ -1,0 +1,90 @@
+EVID-030 - Backend HTTP and communication security audit
+Audit date: 2026-12-08
+
+=== 1. HTTP transport and response headers ===
+HTTP health endpoint returned 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Cache-Control absent from observed health response
+No application HTTPS configuration identified
+No explicit Helmet configuration identified
+HSTS absent from observed responses
+
+=== 2. CORS and unknown endpoints ===
+Unknown endpoint returned HTTP 404
+No stack trace in unknown endpoint response
+404 response included CSP and nosniff headers
+CORS preflight returned HTTP 200 and Allow: POST
+No Access-Control-Allow-Origin header returned
+No permissive CORS behavior demonstrated
+
+=== 3. Error handling and information disclosure ===
+Malformed JSON returned HTTP 400
+SyntaxError: Unexpected end of JSON input
+Stack trace disclosed internal application paths
+Example: /home/node/dvba/node_modules/body-parser/lib/types/json.js:89:19
+NODE_ENV: undefined
+Express environment: development
+Multiple endpoints return err.toString() to clients
+Information disclosure confirmed
+
+=== 4. Authentication and rate limiting ===
+No explicit rate limiting identified in application source
+Initial incorrectly encoded requests excluded from authentication test
+Five correctly encoded requests tested with nonexistent username
+Attempt 1: HTTP 200 | Application 400 | 49 ms
+Attempt 2: HTTP 200 | Application 400 | 17 ms
+Attempt 3: HTTP 200 | Application 400 | 5 ms
+Attempt 4: HTTP 200 | Application 400 | 4 ms
+Attempt 5: HTTP 200 | Application 400 | 4 ms
+Response: Incorrect username or password
+No throttling observed within tested range
+Missing authentication also returned HTTP 200
+JWT hardcoded secret and missing expiration previously identified
+
+=== 5. Cache and temporary files ===
+No explicit cache policy identified in source
+Authenticated response cache policy requires verification
+No residual PDF files found within inspected paths
+/tmp permissions: 1777
+No direct external network calls identified by targeted source search
+
+=== 6. Sensitive information in runtime logs ===
+Total log lines: 204
+password: 38
+accessToken: 0
+authorization: 0
+SELECT: 99
+INSERT INTO: 4
+UPDATE: 4
+SyntaxError: 1
+/home/node/dvba: 21
+Test account 1 password prefix matches: 11
+Test account 2 password matches: 1
+Invalid test password matches: 5
+SQL WHERE password conditions: 17
+JWT-like values detected: 0
+Sequelize logging: function
+Logging disabled: false
+Plaintext credential disclosure in logs confirmed
+Credential values intentionally omitted
+
+=== 7. Remediation plan ===
+Implement HTTPS transport
+Configure production environment and centralized error handling
+Prevent sensitive information disclosure in responses
+Disable or sanitize SQL logging
+Implement authentication rate limiting
+Return appropriate HTTP status codes
+Implement no-store policy for sensitive responses
+Apply relevant HTTP security headers
+Preserve restrictive CORS behavior
+
+=== 8. Audit limitations ===
+Five login attempts do not establish unlimited brute-force capability
+Password prefix counts overlap and must not be added
+No JWT-like values detected does not prove absence of all token leakage
+Temporary file inspection was limited in scope
+Authenticated response cache behavior remains unverified
+Raw logs excluded from Git to protect credentials
+No security correction performed during this audit block
