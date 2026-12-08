@@ -1,0 +1,50 @@
+EVID-032 - Dynamic security testing environment
+Date: 2026-12-08
+
+=== 1. Git baseline ===
+Commit: 45f4650
+Original baseline tag: baseline-original
+Working tree: clean
+Previous evidence files: 31
+Backend source changes since baseline: none
+
+=== 2. Android environment ===
+AVD: DVBank-Security-Lab
+Device: emulator-5554
+Architecture: x86_64
+Android: 10
+API level: 29
+Boot completed: 1
+Display density override: 360
+Package: com.app.damnvulnerablebank
+
+=== 3. APK integrity ===
+Original APK size: 3.7 MB
+Original and installed APK SHA-256:
+76c308fac6a655a3534771777780e004feb1d91be032857768c891b2baf40ba6
+Comparison: identical
+
+=== 4. Backend environment ===
+API container: backendserver-api-1
+Database container: backendserver-mysql-1
+Both containers running
+Health endpoint: HTTP 200
+Database storage: 185 MB
+
+=== 5. Database preservation ===
+Backup tool: mysqldump 8.0.21
+Backup file: dvbank-baseline-before-dynamic.sql
+Backup size: 3.6 MB
+Backup exit code: 0
+Completion marker: present
+SHA-256:
+8b208398d27f58e30c2f36145f6cc9c9aad9611fe75f5d2a477791066d244169
+Backup stored outside Git
+
+=== 6. Limitations and precautions ===
+Available disk space: 5.3 GB
+Disk usage: 99 percent
+Backup restoration not tested
+Backup contains sensitive data and must remain private
+No security remediation performed
+Dynamic environment preparation completed
