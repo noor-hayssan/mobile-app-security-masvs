@@ -1,0 +1,29 @@
+EVID-039 - Android Local Storage Security Audit
+
+1. Source review
+- BankLogin.java stores the JWT directly in SharedPreferences.
+- No application-level encryption is applied before storage.
+- MODE_PRIVATE is enabled.
+- Session state is stored as a local boolean.
+
+2. Runtime access control
+Command: adb shell run-as com.app.damnvulnerablebank id
+Result: run-as: package not debuggable: com.app.damnvulnerablebank
+
+3. Backup configuration
+AndroidManifest.xml:9
+android:allowBackup="true"
+
+4. Assessment
+- Unencrypted application-level token storage: confirmed.
+- Backup exposure: potential.
+- Non-debuggable APK protection: confirmed.
+
+5. Limitations
+- Private storage contents were not extracted.
+- Token recovery through backups was not demonstrated.
+
+6. Remediation objectives
+- Minimize persistent storage of session tokens.
+- Protect persistent secrets using Android Keystore-backed encryption.
+- Restrict backups of sensitive application data.
