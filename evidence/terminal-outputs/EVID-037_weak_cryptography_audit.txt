@@ -1,0 +1,26 @@
+EVID-037 - Weak Cryptography Audit
+
+1. Android and backend source review
+- Hardcoded shared cryptographic key: confirmed.
+- Repeating-key XOR mechanism: confirmed.
+- Base64 encoding: confirmed.
+- Cryptographic integrity protection: absent.
+
+2. Synthetic demonstration
+Original: AUDIT_TEST
+Encoded: BRAJBhAaGQoXEQ==
+Round-trip valid: true
+
+3. Assessment
+- Weak cryptographic protection: confirmed by source review.
+- Cleartext HTTP transport: confirmed by EVID-036.
+- Provisional severity: High.
+
+4. Limitations
+- Demonstration uses synthetic data and a separate test key.
+- Recovery of actual credentials was not tested.
+
+5. Remediation objectives
+- Enforce HTTPS with certificate validation.
+- Remove the custom XOR protection mechanism.
+- Eliminate hardcoded cryptographic secrets.
