@@ -1,0 +1,182 @@
+=== Dockerfile ===
+FROM node:10.19.0
+
+WORKDIR /home/node/dvba
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
+=== Docker Compose (redacted) ===
+version: '3'
+
+services:
+  api:
+    build: .
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+  mysql:
+      image: mysql:8.0.21
+      restart: always
+      command: --default-authentication-plugin=mysql_native_password
+      environment:
+          MYSQL_ROOT_PASSWORD: [REDACTED]
+          MYSQL_PASSWORD: [REDACTED]
+          MYSQL_DATABASE: 'dvba'
+      volumes:
+        - ./database:/docker-entrypoint-initdb.d
+=== Server startup ===
+var app = require('../app');
+var debug = require('debug')('dvba-backend:server');
+var http = require('http');
+var models = require("../models");
+
+/**
+ * Get port from environment and store in Express.
+ */
+
+var port = normalizePort(process.env.PORT || '3000');
+app.set('port', port);
+
+/**
+ * Create HTTP server.
+ */
+
+var server = http.createServer(app);
+
+/**
+ * Listen on provided port, on all network interfaces.
+ */
+
+models.sequelize.sync().then(function () {
+  server.listen(port);
+});
+server.on('error', onError);
+server.on('listening', onListening);
+
+=== Build exclusions ===
+No tracked .dockerignore
+
+=== Docker engine security ===
+["name=seccomp,profile=builtin","name=cgroupns"]
+
+=== backendserver-api-1 ===
+Image: backendserver-api
+Configured user:
+Privileged: false
+Capabilities added: null
+Capabilities dropped: null
+Security options: null
+Readonly root filesystem: false
+Network mode: backendserver_default
+PID mode:
+IPC mode: private
+Ports: {"3000/tcp":[{"HostIp":"0.0.0.0","HostPort":"3000"},{"HostIp":"::","HostPort":"3000"}]}
+Memory limit: 0
+CPU limit: 0
+PID limit: <no value>
+Restart policy: always
+--- Healthcheck ---
+No healthcheck detected
+--- Running processes ---
+USER                PID                 COMMAND
+root                421                 npm
+root                583                 sh
+root                595                 node
+--- PID 1 security ---
+Name:	npm
+Uid:	0	0	0	0
+Gid:	0	0	0	0
+CapEff:	00000000a80425fb
+CapBnd:	00000000a80425fb
+NoNewPrivs:	0
+Seccomp:	2
+--- Mounts ---
+
+--- Networks ---
+backendserver_default 172.18.0.2
+
+--- Secrets directory ---
+No /run/secrets directory
+--- Environment variable names ---
+HOME
+HOSTNAME
+NODE_VERSION
+PATH
+PWD
+YARN_VERSION
+
+=== backendserver-mysql-1 ===
+Image: mysql:8.0.21
+Configured user:
+Privileged: false
+Capabilities added: null
+Capabilities dropped: null
+Security options: null
+Readonly root filesystem: false
+Network mode: backendserver_default
+PID mode:
+IPC mode: private
+Ports: {"3306/tcp":null,"33060/tcp":null}
+Memory limit: 0
+CPU limit: 0
+PID limit: <no value>
+Restart policy: always
+--- Healthcheck ---
+No healthcheck detected
+--- Running processes ---
+USER                PID                 COMMAND
+999                 428                 mysqld
+--- PID 1 security ---
+Name:	mysqld
+Uid:	999	999	999	999
+Gid:	999	999	999	999
+CapEff:	0000000000000000
+CapBnd:	00000000a80425fb
+NoNewPrivs:	0
+Seccomp:	2
+--- Mounts ---
+bind /docker-entrypoint-initdb.d Writable: true
+volume /var/lib/mysql Writable: true
+
+--- Networks ---
+backendserver_default 172.18.0.3
+
+--- Secrets directory ---
+No /run/secrets directory
+--- Environment variable names ---
+GOSU_VERSION
+HOME
+HOSTNAME
+MYSQL_DATABASE
+MYSQL_MAJOR
+MYSQL_PASSWORD
+MYSQL_ROOT_PASSWORD
+MYSQL_VERSION
+PATH
+PWD
+
+=== Network isolation ===
+Driver: bridge
+Internal: false
+Attachable: false
+IPv6: false
+
+=== API file permissions ===
+drwxr-xr-x   1 root root  4096 Dec  2 16:45 /home/node/dvba
+drwxr-xr-x   2 root root  4096 Dec  2 11:29 /home/node/dvba/config
+-rwxr-xr-x   1 root root   450 Dec  2 11:29 /home/node/dvba/config/config.json
+drwxr-xr-x 312 root root 12288 Dec  2 16:46 /home/node/dvba/node_modules
+
+=== MySQL file permissions ===
+drwxrwxrwx 1 root  root  4096 Dec  2 11:29 /docker-entrypoint-initdb.d
+drwxrwxrwt 7 mysql mysql 4096 Dec  4 14:54 /var/lib/mysql
+total 4
+-rwxrwxrwx 1 root root 1668 Dec  2 11:29 schema+data.sql
