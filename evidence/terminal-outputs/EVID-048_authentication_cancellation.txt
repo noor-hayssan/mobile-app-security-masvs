@@ -1,0 +1,23 @@
+Transfer Authentication Cancellation - Dynamic Audit
+
+Test:
+- Initiate a transfer of one unit.
+- Cancel the Android device PIN authentication.
+- Return to the transaction history.
+
+Observed results:
+- Application returned to the transfer form.
+- No new transaction appeared in the history.
+- Database transaction count before: 7.
+- Database transaction count after: 7.
+- Transactions with amount equal to 1: 0.
+
+Conclusion:
+Authentication cancellation prevents the transfer
+in the normal Android application workflow.
+
+Limitations:
+Server-side enforcement of additional authentication
+was not demonstrated by this test.
+
+Result: PASS for the tested cancellation scenario.
