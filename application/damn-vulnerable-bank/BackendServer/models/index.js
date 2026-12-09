@@ -5,7 +5,7 @@ const path = require('path');
 const Sequelize = require('sequelize');
 const basename = path.basename(__filename);
 const env = process.env.NODE_ENV || 'development';
-const config = require(__dirname + '/../config/config.json')[env];
+const config = { dialect: "mysql", host: process.env.DB_HOST, database: process.env.DB_NAME, username: process.env.DB_USER, password: process.env.DB_PASSWORD, logging: false };
 const db = {};
 
 let sequelize;
