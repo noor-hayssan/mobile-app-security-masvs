@@ -1,3 +1,4 @@
+const bcrypt = require("bcryptjs");
 var express = require('express');
 var router = express.Router();
 var Model = require('../../../models/index');
@@ -19,6 +20,7 @@ router.post('/', [validateUserToken, decryptRequest], (req, res) => {
     var r = new Response();
     let current_password = req.body.password;
     let new_password = req.body.new_password;
+    if (typeof current_password !== "string" || typeof new_password !== "string" || new_password.length < 8 || Buffer.byteLength(new_password, "utf8") > 72 || Buffer.byteLength(current_password, "utf8") > 72) { r.status = statusCodes.BAD_INPUT; r.data = { message: "Invalid password" }; return res.json(encryptResponse(r)); }
     Model.users.findOne({
         where: {
             account_number: req.account_number
@@ -32,9 +34,9 @@ router.post('/', [validateUserToken, decryptRequest], (req, res) => {
                     "message": "Current password and new password cannot be same"
                 };
                 return res.json(encryptResponse(r));
-            } else if (user.password == current_password) {
+            } else if (bcrypt.compareSync(current_password, user.password)) {
                 Model.users.update({
-                    password: new_password
+                    password: bcrypt.hashSync(new_password, 12)
                 }, {
                     where: {
                         account_number: user.account_number

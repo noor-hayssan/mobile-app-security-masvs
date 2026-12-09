@@ -1,3 +1,4 @@
+const bcrypt = require("bcryptjs");
 var express = require('express');
 var router = express.Router();
 var Model = require('../../../models/index');
@@ -23,10 +24,9 @@ router.post('/', decryptRequest, (req, res) => {
     Model.users.findOne({
         where: {
             username: username,
-            password: password
         }
     }).then((data) => {
-        if(data) {
+        if(data && typeof password === "string" && Buffer.byteLength(password, "utf8") <= 72 && bcrypt.compareSync(password, data.password)) {
             const accessToken = jwt.sign({
                 username: data.username,
                 is_admin: data.is_admin

@@ -1,3 +1,4 @@
+const bcrypt = require("bcryptjs");
 var express = require('express');
 var router = express.Router();
 var Model = require('../../../models/index');
@@ -19,7 +20,7 @@ router.post('/', decryptRequest, (req, res) => {
     var r = new Response();
     let username = req.body.username;
     let password = req.body.password;
-    if (typeof username !== "string" || username.trim().length === 0 || typeof password !== "string" || password.length < 8 || password.length > 128) { r.status = statusCodes.BAD_INPUT; r.data = { message: "Invalid credentials" }; return res.json(encryptResponse(r)); }
+    if (typeof username !== "string" || username.trim().length === 0 || typeof password !== "string" || password.length < 8 || Buffer.byteLength(password, "utf8") > 72) { r.status = statusCodes.BAD_INPUT; r.data = { message: "Invalid credentials" }; return res.json(encryptResponse(r)); }
     let account_number = Math.random() * 888888 + 111111;
     
     Model.users.findAll({
@@ -38,7 +39,7 @@ router.post('/', decryptRequest, (req, res) => {
 
                 Model.users.create({
                     username: username,
-                    password: password,
+                    password: bcrypt.hashSync(password, 12),
                     account_number: account_number
                 }).then(() => {
                     r.status = statusCodes.SUCCESS;

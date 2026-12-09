@@ -10,6 +10,7 @@
   "author": "Rewanth Tammana",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "3.0.3",
     "debug": "4.4.3",
     "express": "4.22.3",
     "jsonwebtoken": "9.0.3",
