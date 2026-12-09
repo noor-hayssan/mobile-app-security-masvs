@@ -11,12 +11,15 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Required}
       TLS_KEY: /tls/server.key
       TLS_CERT: /tls/server.crt
+      DB_TLS_CA: /mysql-ca.crt
     volumes:
       - "${TLS_DIR:?Required}:/tls:ro"
+      - "${MYSQL_TLS_DIR:?Required}/ca.crt:/mysql-ca.crt:ro"
     depends_on:
       mysql:
         condition: service_healthy
   mysql:
+    command: ["--require-secure-transport=ON", "--ssl-ca=/mysql-tls/ca.crt", "--ssl-cert=/mysql-tls/server.crt", "--ssl-key=/mysql-tls/server.key"]
     build:
       context: .
       dockerfile: Dockerfile.mysql
@@ -27,6 +30,9 @@ services:
       MYSQL_PASSWORD: ${DB_PASSWORD:?Required}
     volumes:
       - bank_data:/var/lib/mysql
+      - "${MYSQL_TLS_DIR:?Required}/ca.crt:/mysql-tls/ca.crt:ro"
+      - "${MYSQL_TLS_DIR:?Required}/server.crt:/mysql-tls/server.crt:ro"
+      - "${MYSQL_TLS_DIR:?Required}/server.key:/mysql-tls/server.key:ro"
       - ./database/000_schema.sql:/docker-entrypoint-initdb.d/000_schema.sql:ro
       - ./database/migrations/001_integrity.sql:/docker-entrypoint-initdb.d/001_integrity.sql:ro
       - ./database/migrations/002_session_version.sql:/docker-entrypoint-initdb.d/002_session_version.sql:ro
