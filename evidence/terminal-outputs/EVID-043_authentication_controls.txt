@@ -1,0 +1,26 @@
+Authentication Controls - Complementary Audit
+
+Dynamic middleware tests:
+- User request without token: rejected.
+- User request with malformed token: rejected.
+- Admin request without token: rejected.
+- Admin request with malformed token: rejected.
+
+Isolated JWT library test:
+- Expired synthetic token: rejected.
+
+Confirmed source findings:
+- JWT issuance does not configure expiration.
+- Password change does not invalidate existing sessions.
+- Token validation does not check session revocation.
+
+Limitations:
+- Actual session reuse after logout or password change
+  has not been dynamically verified.
+- The expiration test used synthetic data and a separate key.
+- Middleware tests did not exercise the full HTTP request chain.
+
+Remediation:
+- Enforce token expiration.
+- Implement server-side session invalidation.
+- Add authentication regression tests.
