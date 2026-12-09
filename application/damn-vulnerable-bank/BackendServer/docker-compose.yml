@@ -13,7 +13,8 @@ services:
       TLS_CERT: /tls/server.crt
       DB_TLS_CA: /mysql-ca.crt
     volumes:
-      - "${TLS_DIR:?Required}:/tls:ro"
+      - "${TLS_DIR:?Required}/server.crt:/tls/server.crt:ro"
+      - "${TLS_DIR:?Required}/server.key:/tls/server.key:ro"
       - "${MYSQL_TLS_DIR:?Required}/ca.crt:/mysql-ca.crt:ro"
     depends_on:
       mysql:

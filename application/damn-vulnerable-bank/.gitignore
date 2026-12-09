@@ -29,3 +29,6 @@ node_modules/
 
 # Verified Gradle Wrapper
 !DamnVulnerableBank/gradle/wrapper/gradle-wrapper.jar
+
+# Locally generated laboratory certificate
+DamnVulnerableBank/app/src/debug/res/raw/dvbank_lab_ca.crt
