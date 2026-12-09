@@ -1,0 +1,33 @@
+PDF Document Integrity - Dynamic Audit
+
+Component: BackendServer/lib/api/Transactions/download.js
+
+Test environment:
+Actual installed PDF engine and application HTML template.
+Synthetic user and transaction data.
+
+Observed results:
+PDF generated: true
+PDF signature: %PDF-
+Original size: 15493
+Restored size: 24953
+Binary integrity preserved: false
+
+Confirmed finding:
+UTF-8 conversion alters the generated PDF binary content.
+
+Additional source findings:
+- Implicit global transactions_parsed variable.
+- User information retrieval is not awaited.
+- Incorrect error variable in PDF error handler.
+
+Remediation:
+- Preserve binary content or use Base64 encoding.
+- Await database operations.
+- Use request-local variables.
+- Correct error handling.
+
+Limitations:
+Full HTTP download route not tested.
+Cross-user data leakage not demonstrated.
+PDF readability after conversion not tested.
