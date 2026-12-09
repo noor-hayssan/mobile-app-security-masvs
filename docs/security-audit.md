@@ -5,7 +5,7 @@
 Android application, Node.js backend, MySQL database,
 Docker infrastructure and third-party dependencies.
 
-Baseline evidence: EVID-001 through EVID-050.
+Baseline evidence: EVID-001 through EVID-053.
 
 ## Remediation inventory
 
@@ -13,7 +13,7 @@ Baseline evidence: EVID-001 through EVID-050.
 |---|---|---|---|
 | V-01 | Insecure JWT secret management | Critical | 027 |
 | V-02 | Plaintext password storage | High | 024 |
-| V-03 | Insecure HTTP and weak cryptography | High | 036, 037 |
+| V-03 | Insecure HTTP and weak cryptography | High | 036, 037, 052, 053 |
 | V-04 | Session management weaknesses | High | 033, 034, 043 |
 | V-05 | Sensitive information in logs | High | 030, 038 |
 | V-06 | Unencrypted local token storage | High | 039 |
@@ -21,7 +21,7 @@ Baseline evidence: EVID-001 through EVID-050.
 | V-08 | Vulnerable and obsolete dependencies | Variable | 013-021, 029, 050 |
 | V-09 | Insufficient credential validation | High | 047 |
 | V-10 | Insufficient transfer amount validation | Medium | 040, 044, 045 |
-| V-11 | Insufficient WebView URL validation | High | 040 |
+| V-11 | Insufficient WebView URL validation | High | 040, 051 |
 | V-12 | Missing explicit authentication rate limiting | High | 030 |
 | V-13 | Server error information disclosure | Medium | 030 |
 | V-14 | Sensitive information in recent apps | Medium | 041 |
@@ -90,3 +90,8 @@ Full OWASP MASVS compliance is not claimed.
 - https://mas.owasp.org/MASTG/
 - https://mas.owasp.org/MASWE/
 - https://owasp.org/www-project-application-security-verification-standard/
+
+## Supplementary evidence limitations
+
+EVID-051 confirms WebView JavaScript activation, not URL exploitation.
+EVID-052 and EVID-053 demonstrate a cryptographic round trip using synthetic data, not credential interception.
