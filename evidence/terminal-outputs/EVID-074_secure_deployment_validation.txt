@@ -1,16 +1,11 @@
 EVID-074 - Secure deployment and database TLS validation
-Date: 2026-12-09
-Environment: isolated Docker Compose laboratory
-
 Fresh database initialization: PASS
 HTTPS health endpoint: HTTP 200
 Database TLS cipher: TLS_AES_256_GCM_SHA384
 require_secure_transport: ON
 Unencrypted connection: rejected (ER_SECURE_TRANSPORT_REQUIRED)
-Database tables: beneficiaries, transactions, users
 Initial users: 0
 Application privileges: SELECT, INSERT, UPDATE, DELETE
-OpenSSL correct hostname verification: PASS
-OpenSSL incorrect hostname verification: rejected (error 62)
-
-Limitation: negative hostname verification was validated independently using OpenSSL, not end-to-end through mysql2.
+OpenSSL correct hostname: PASS
+OpenSSL incorrect hostname: rejected (error 62)
+Limitation: negative hostname verification tested independently with OpenSSL, not end-to-end through mysql2.
