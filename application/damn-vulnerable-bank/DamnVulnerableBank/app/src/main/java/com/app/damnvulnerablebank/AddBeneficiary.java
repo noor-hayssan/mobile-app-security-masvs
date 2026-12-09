@@ -29,7 +29,9 @@ public class AddBeneficiary extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_addbenif);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
 
 
     }
@@ -85,6 +87,7 @@ public class AddBeneficiary extends AppCompatActivity {
 
 
         };
+        jsonObjectRequest.setShouldCache(false);
         requestQueue.add(jsonObjectRequest);
 
 

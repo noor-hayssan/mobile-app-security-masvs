@@ -39,7 +39,9 @@ public static final String beneficiary_account_number="beneficiary_account_numbe
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_viewbenif);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         recyclerView=findViewById(R.id.benif);
         emptyView=findViewById(R.id.empty_view);
         brecords=new ArrayList<>();
@@ -114,6 +116,7 @@ public static final String beneficiary_account_number="beneficiary_account_numbe
                 return headers;
             }};
 
+        jsonArrayRequest.setShouldCache(false);
         queue.add(jsonArrayRequest);
         queue.getCache().clear();
     }

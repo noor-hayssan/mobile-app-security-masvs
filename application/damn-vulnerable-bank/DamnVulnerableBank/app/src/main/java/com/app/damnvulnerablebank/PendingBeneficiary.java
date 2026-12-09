@@ -41,7 +41,9 @@ public class PendingBeneficiary extends AppCompatActivity implements Padapter.On
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_pendingbenificiary);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         recyclerView=findViewById(R.id.pendb);
         precords=new ArrayList<>();
         emptyView = findViewById(R.id.empty_view);
@@ -117,6 +119,7 @@ public class PendingBeneficiary extends AppCompatActivity implements Padapter.On
                 return headers;
             }};
 
+        jsonArrayRequest.setShouldCache(false);
         queue.add(jsonArrayRequest);
         queue.getCache().clear();
     }

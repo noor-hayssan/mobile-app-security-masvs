@@ -83,7 +83,9 @@ public class Dashboard extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_dashboard);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         TextView t1=findViewById(R.id.dasht);
         if(RootUtil.isDeviceRooted()) {
             Toast.makeText(getApplicationContext(), "Phone is Rooted", Toast.LENGTH_SHORT).show();

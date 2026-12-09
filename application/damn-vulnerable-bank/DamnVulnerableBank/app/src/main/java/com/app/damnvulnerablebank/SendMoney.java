@@ -43,7 +43,9 @@ public class SendMoney extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_sendmoney);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         tt=findViewById(R.id.actid);
         Intent i =getIntent();
         String p=i.getStringExtra(beneficiary_account_number);
@@ -130,6 +132,7 @@ public class SendMoney extends AppCompatActivity {
 
 
         };
+        jsonObjectRequest.setShouldCache(false);
         requestQueue.add(jsonObjectRequest);
 
 

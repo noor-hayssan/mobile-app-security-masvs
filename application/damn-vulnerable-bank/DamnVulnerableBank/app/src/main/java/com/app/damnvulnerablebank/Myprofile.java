@@ -28,7 +28,9 @@ public class Myprofile extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_myprofile);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         final TextView tv1=findViewById(R.id.textView1);
 //        tv1.setTypeface(null, Typeface.BOLD_ITALIC);
         final TextView tv2=findViewById(R.id.textView2);
@@ -98,6 +100,7 @@ public class Myprofile extends AppCompatActivity {
 
 
 
+        stringRequest.setShouldCache(false);
         queue.add(stringRequest);
         queue.getCache().clear();
     }

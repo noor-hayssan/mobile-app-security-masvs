@@ -31,7 +31,9 @@ public class ApproveBeneficiary extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_approvebenificiary);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         hey=findViewById(R.id.accountid);
         Intent i =getIntent();
         String we=i.getStringExtra("id");
@@ -93,6 +95,7 @@ public class ApproveBeneficiary extends AppCompatActivity {
 
 
      };
+     jsonObjectRequest.setShouldCache(false);
      requestQueue.add(jsonObjectRequest);
  }
 

@@ -38,7 +38,9 @@ public class ViewBeneficiary extends AppCompatActivity  implements Badapter.OnIt
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_viewbenif);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         recyclerView=findViewById(R.id.benif);
         emptyView = findViewById(R.id.empty_view);
         brecords=new ArrayList<>();
@@ -109,6 +111,7 @@ public class ViewBeneficiary extends AppCompatActivity  implements Badapter.OnIt
                 return headers;
             }};
 
+        jsonArrayRequest.setShouldCache(false);
         queue.add(jsonArrayRequest);
         queue.getCache().clear();
     }

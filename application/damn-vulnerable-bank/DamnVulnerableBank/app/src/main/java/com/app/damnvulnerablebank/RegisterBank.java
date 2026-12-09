@@ -16,13 +16,11 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
-import com.google.firebase.auth.FirebaseAuth;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
 public class RegisterBank extends AppCompatActivity {
-    FirebaseAuth auth;
 
     public void backToMain(View view){
         Intent intent =new Intent(RegisterBank.this, MainActivity.class);
@@ -73,6 +71,7 @@ public class RegisterBank extends AppCompatActivity {
                 Toast.makeText(getApplicationContext(), "You did something wrong", Toast.LENGTH_SHORT).show();
             }
         });
+        jsonObjectRequest.setShouldCache(false);
         requestQueue.add(jsonObjectRequest);
 
 
@@ -82,7 +81,9 @@ public class RegisterBank extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_signup);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
     }
 
 }

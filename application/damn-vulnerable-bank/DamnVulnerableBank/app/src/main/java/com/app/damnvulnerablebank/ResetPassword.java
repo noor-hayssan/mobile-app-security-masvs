@@ -29,7 +29,9 @@ public class ResetPassword extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_passreset);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
     }
 
     public void resetPassword(View view) {
@@ -101,6 +103,7 @@ public class ResetPassword extends AppCompatActivity {
                 return headers;
             }};
 
+        jsonObjectRequest.setShouldCache(false);
         requestQueue.add(jsonObjectRequest);
 
     }

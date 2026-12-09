@@ -27,7 +27,9 @@ public class ViewBalance extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
         setContentView(R.layout.activity_balanceview);
+        getWindow().getDecorView().setFilterTouchesWhenObscured(true);
         final TextView tv=findViewById(R.id.textView);
         SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
         final String retrivedToken  = SessionManager.getToken();
@@ -82,6 +84,7 @@ public class ViewBalance extends AppCompatActivity {
 
 
 
+        stringRequest.setShouldCache(false);
         queue.add(stringRequest);
         queue.getCache().clear();
 

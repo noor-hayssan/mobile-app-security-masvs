@@ -157,6 +157,7 @@ public class MainActivity extends AppCompatActivity {
                 bButton.setTextColor(Color.RED);
             }
         });
+        stringRequest.setShouldCache(false);
         queue.add(stringRequest);
         queue.getCache().clear();
     }
