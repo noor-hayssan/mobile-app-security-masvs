@@ -1,113 +1,32 @@
-var express = require('express');
-var router = express.Router();
-var Model = require('../../../models/index');
-const Sequelize = require("sequelize");
-var Response = require('../../Response');
-var statusCodes = require('../../statusCodes');
-var { validateUserToken } = require("../../../middlewares/validateToken");
-var { encryptResponse, decryptRequest } = require("../../../middlewares/crypt");
-
-/**
- * Balance transfer route
- * @path                 - /api/balance/transfer
- * @middleware
- * @param to_account     - Amount to be transferred to this account
- * @param amount         - Amount to be transferred
- * @return               - Status
- */
-router.post('/', [validateUserToken, decryptRequest], (req, res) => {
-    var r = new Response();
-    let from_account = req.account_number;
-    let to_account = req.body.to_account;
-    let amount = req.body.amount;
-
-    Model.users.findOne({
-        where: {
-            account_number: from_account
-        },
-        attributes: ["balance"]
-    }).then((data) => {
-        if(data) {
-            if(data.dataValues.balance >= amount) {
-                Model.beneficiaries.findAll({
-                    where: {
-                        account_number: from_account,
-                        approved: true
-                    },
-                    attributes: ["beneficiary_account_number"]
-                }).then((data) => {
-                    if (data) {
-                        let arr = data.map((elem) => {return elem.beneficiary_account_number});
-                        if (arr.includes(to_account)) {
-                            Model.transactions.create({
-                                from_account: from_account,
-                                to_account: to_account,
-                                amount: amount
-                            }).then(()=>{
-                                Model.users.update({
-                                    balance: Sequelize.literal(`balance - ${amount}`)
-                                }, {
-                                    where: {
-                                        account_number: from_account
-                                    }
-                                }).then(()=>{
-                                    Model.users.update({
-                                        balance: Sequelize.literal(`balance + ${amount}`)
-                                    }, {
-                                        where: {
-                                            account_number: to_account
-                                        }
-                                    }).then(() => {
-                                        r.status = statusCodes.SUCCESS;
-                                        r.data = {
-                                            "message": "Success"
-                                        }
-                                        return res.json(encryptResponse(r));
-                                    });
-                                });
-                            });        
-                        } else {
-                            r.status = statusCodes.BAD_INPUT;
-                            r.data = {
-                                "message": "Receiver account number not in beneficiary list"
-                            }
-                            return res.json(encryptResponse(r));
-                        }
-                    } else {
-                        r.status = statusCodes.BAD_INPUT;
-                        r.data = {
-                            "message": "Receiver account number not in beneficiary list"
-                        }
-                        return res.json(encryptResponse(r));
-                    }
-                }).catch((err) => {
-                    r.status = statusCodes.SERVER_ERROR;
-                    r.data = {
-                        "message": "Request failed"
-                    };
-                    return res.json(encryptResponse(r));
-                });
-            } else {
-                r.status = statusCodes.BAD_INPUT;
-                r.data = {
-                    "message": "Insufficient balance"
-                };
-                return res.json(encryptResponse(r));
-            }
-        } else {
-            r.status = statusCodes.NOT_AUTHORIZED;
-            r.data = {
-                "message": "Not authorized"
-            }
-            return res.json(encryptResponse(r));
-        }
-    }).catch((err) => {
-        r.status = statusCodes.SERVER_ERROR;
-        r.data = {
-            "message": "Request failed"
-        };
-        res.json(encryptResponse(r));
-    });
+const router = require("express").Router();
+const Model = require("../../../models/index");
+const Response = require("../../Response");
+const statusCodes = require("../../statusCodes");
+const { validateUserToken } = require("../../../middlewares/validateToken");
+const { encryptResponse, decryptRequest } = require("../../../middlewares/crypt");
+router.post("/", [validateUserToken, decryptRequest], async (req,res) => {
+ const r = new Response();
+ const from = req.account_number;
+ const {to_account: to, amount} = req.body;
+ try {
+  if (!Number.isSafeInteger(amount) || amount <= 0 || amount > 2147483647 || !Number.isSafeInteger(to) || to === from) {
+   r.status = statusCodes.BAD_INPUT; r.data = {message:"Invalid transfer"}; return res.json(encryptResponse(r));
+  }
+  await Model.users.sequelize.transaction(async transaction => {
+   const accounts = await Model.users.findAll({where:{account_number:[from,to]},order:[["account_number","ASC"]],transaction,lock:transaction.LOCK.UPDATE});
+   const sender = accounts.find(a=>a.account_number===from);
+   const receiver = accounts.find(a=>a.account_number===to);
+   const beneficiary = await Model.beneficiaries.findOne({where:{account_number:from,beneficiary_account_number:to,approved:true},transaction,lock:transaction.LOCK.UPDATE});
+   if (!sender || !receiver || !beneficiary || sender.balance < amount || receiver.balance + amount > 2147483647) throw new Error("TRANSFER_REJECTED");
+   await sender.update({balance:sender.balance-amount},{transaction});
+   await receiver.update({balance:receiver.balance+amount},{transaction});
+   await Model.transactions.create({from_account:from,to_account:to,amount},{transaction});
+  });
+  r.status=statusCodes.SUCCESS; r.data={message:"Success"};
+ } catch(error) {
+  r.status=error.message==="TRANSFER_REJECTED"?statusCodes.BAD_INPUT:statusCodes.SERVER_ERROR;
+  r.data={message:"Transfer rejected"};
+ }
+ return res.json(encryptResponse(r));
 });
-
-module.exports = router;
+module.exports=router;
