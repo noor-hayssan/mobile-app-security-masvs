@@ -1,0 +1,9 @@
+Android build and unit test execution:
+> Task :app:packageDebug
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 18s
+28 actionable tasks: 9 executed, 19 up-to-date
+Backend runtime:
+Node: v24.23.0 UID: 1000
+bcryptjs loaded
