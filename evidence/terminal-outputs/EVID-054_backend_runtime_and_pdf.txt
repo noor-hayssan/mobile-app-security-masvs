@@ -1,0 +1,5 @@
+Node: v24.23.0 UID: 1000
+pm2: absent
+phantomjs-prebuilt: absent
+pdf-creator-node: absent
+PDF binary integrity: PASS

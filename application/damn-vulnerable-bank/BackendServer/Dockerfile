@@ -1,11 +1,14 @@
-FROM node:10.19.0
+FROM node:24-bookworm-slim
 
 WORKDIR /home/node/dvba
 
 COPY package*.json ./
-RUN npm install
+RUN npm ci --omit=dev
 
 COPY . .
+
+ENV NODE_ENV=production
+USER node
 
 EXPOSE 3000
 
