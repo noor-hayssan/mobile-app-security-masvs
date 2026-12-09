@@ -95,3 +95,38 @@ Full OWASP MASVS compliance is not claimed.
 
 EVID-051 confirms WebView JavaScript activation, not URL exploitation.
 EVID-052 and EVID-053 demonstrate a cryptographic round trip using synthetic data, not credential interception.
+
+## Final Remediation Results
+
+| Metric | Baseline | Final |
+|---|---:|---:|
+| Container vulnerability findings | 3819 | 215 |
+| Critical findings | 260 | 0 |
+| High findings | 1369 | 68 |
+
+Overall reduction in detected findings: 94.37%.
+
+## Final Validation
+
+- Android debug build completed successfully.
+- Android unit-test tasks completed successfully.
+- All 13 automated backend tests passed.
+- Database TLS and least-privilege permissions validated.
+- Automated backend laboratory installation validated.
+- 75 evidence references covering 76 artifacts.
+
+## Residual Risks and Limitations
+
+- Remaining dependency vulnerability findings.
+- Legacy Android build toolchain.
+- Limited automated security test coverage.
+- Fresh Android certificate integration requires runtime validation.
+- Full OWASP MASVS compliance is not claimed.
+
+## Conclusion
+
+The project demonstrates a structured security assessment,
+remediation and validation workflow in a controlled educational
+laboratory environment.
+
+The hardened application is not intended for production use.
