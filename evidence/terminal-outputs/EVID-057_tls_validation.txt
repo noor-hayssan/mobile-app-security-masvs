@@ -1,0 +1,15 @@
+TLS certificate and server identity validation
+Connecting to 127.0.0.1
+Can't use SSL_get_servername
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=10.0.2.2
+Hash used: SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification: OK
+Negotiated TLS1.3 group: X25519MLKEM768
+DONE
+Legacy TLS 1.1 rejection test
+Connecting to 127.0.0.1
+E89C0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../openssl-3.5.4/ssl/record/rec_layer_s3.c:916:SSL alert number 70
