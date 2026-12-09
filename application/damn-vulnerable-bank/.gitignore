@@ -26,3 +26,6 @@ hs_err_pid*
 node_modules/
 # Local Netlify folder
 .netlify
+
+# Verified Gradle Wrapper
+!DamnVulnerableBank/gradle/wrapper/gradle-wrapper.jar
