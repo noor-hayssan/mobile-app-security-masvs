@@ -1,0 +1,5 @@
+FROM golang:1.26@sha256:65d5c09dbab15c96ac2601955ba8041a92bebc1ccba60a5a4ddb92565566ce45 AS builder
+RUN CGO_ENABLED=0 GOBIN=/out go install github.com/tianon/gosu@1.19
+FROM mysql:8.4
+RUN microdnf upgrade -y && microdnf remove -y mysql-shell && microdnf clean all
+COPY --from=builder /out/gosu /usr/local/bin/gosu
