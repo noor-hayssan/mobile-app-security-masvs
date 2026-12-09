@@ -1,0 +1,8 @@
+MySQL hardened environment
+VERSION()	CURRENT_USER()	DATABASE()
+8.4.13	dvbank_app@%	dvba
+Grants for dvbank_app@%
+GRANT USAGE ON *.* TO `dvbank_app`@`%`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `dvba`.* TO `dvbank_app`@`%`
+Published ports: {}
+Internal network: true
