@@ -1,0 +1,2 @@
+<testsuite name="com.app.damnvulnerablebank.CryptoSecurityTest" tests="1" failures="0" errors="0" skipped="0" time="0.007" timestamp="2026-12-09T13:08:25" hostname="localhost">
+  <testcase name="verifyRoundTrip" classname="com.app.damnvulnerablebank.CryptoSecurityTest" time="0.0" />
