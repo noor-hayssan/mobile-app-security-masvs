@@ -1,0 +1,2 @@
+<testsuite name="com.app.damnvulnerablebank.CurrencyRatesSecurityTest" tests="1" failures="0" errors="0" skipped="0" time="6.297" timestamp="2026-12-09T13:01:37" hostname="localhost">
+  <testcase name="verifyJavaScriptConfiguration" classname="com.app.damnvulnerablebank.CurrencyRatesSecurityTest" time="4.132" />
