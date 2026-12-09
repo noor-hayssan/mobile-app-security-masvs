@@ -137,7 +137,6 @@ public class MainActivity extends AppCompatActivity {
 //            String decryptedString = EncryptData.decrypt("GmdBWksdEwAZFAlLVEdDX1FKS0JtQU1DHggaBkNXQQFjTkdBTUMJBgMCFQUIFA5MXUFPDxUdBg4PCkNWY05HQU1DFAYaDwgDBlhTTkUSAgwfHQcJBk9rWkkTbRw=");
 //            JSONObject decryptedResponse = new JSONObject(decryptedString);
 
-            Log.d("DECRYPTING: ", decryptedResponse.toString());
 
         } catch (JSONException e) {
             e.printStackTrace();

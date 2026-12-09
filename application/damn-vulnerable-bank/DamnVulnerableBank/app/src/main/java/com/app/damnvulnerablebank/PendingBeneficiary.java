@@ -63,8 +63,6 @@ public class PendingBeneficiary extends AppCompatActivity implements Padapter.On
 
                             JSONObject decryptedResponse = new JSONObject(EncryptDecrypt.decrypt(response.get("enc_data").toString()));
 
-                            Log.d("Pending Beneficiary", decryptedResponse.toString());
-//                            Log.d("Pending Beneficiary", decryptedResponse.getJSONObject("status").getInt("code"));
                             // Check for error message
                             if(decryptedResponse.getJSONObject("status").getInt("code") != 200) {
                                 Toast.makeText(getApplicationContext(), "Error: " + decryptedResponse.getJSONObject("data").getString("message"), Toast.LENGTH_SHORT).show();

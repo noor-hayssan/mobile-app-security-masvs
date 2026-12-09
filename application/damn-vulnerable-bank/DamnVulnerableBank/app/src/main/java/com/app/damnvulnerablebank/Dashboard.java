@@ -33,6 +33,7 @@ public class Dashboard extends AppCompatActivity {
         SharedPreferences pref = getApplicationContext().getSharedPreferences("jwt", MODE_PRIVATE);
         SharedPreferences.Editor editor = pref.edit();
         editor.putBoolean("isloggedin", false);
+        editor.remove("jwt");
         editor.apply();
         startActivity(new Intent(getApplicationContext(), MainActivity.class));
     }
