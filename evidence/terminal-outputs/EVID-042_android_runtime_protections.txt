@@ -1,0 +1,29 @@
+EVID-042 - Android Runtime Protections Audit
+
+1. Runtime protection mechanisms
+- Emulator detection: warning only.
+- Debugger detection: warning only.
+- Debuggable application detection: warning only.
+- Root detection: activity closure requested.
+- Frida detection: activity closure requested.
+
+2. Runtime observations
+- Five FRIDA Server NOT RUNNING log entries observed.
+- Latest entry: 12-09 01:14:57.823.
+- Original APK rejects run-as access.
+
+3. Sensitive data protection
+- Banking balance visible in recent apps (EVID-041).
+- Login password masking verified visually.
+- No explicit clipboard manipulation detected.
+- No explicit tapjacking protection detected.
+
+4. Limitations
+- Frida detection with an active server was not tested.
+- Resistance to instrumentation was not established.
+- Clipboard leakage and tapjacking were not demonstrated.
+
+5. Remediation objectives
+- Protect sensitive screens and recent-app previews.
+- Review runtime protection design.
+- Preserve legitimate application functionality.
