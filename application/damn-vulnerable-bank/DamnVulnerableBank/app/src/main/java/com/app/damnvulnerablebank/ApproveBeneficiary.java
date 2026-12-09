@@ -40,7 +40,7 @@ public class ApproveBeneficiary extends AppCompatActivity {
 
  public void approveBeneficiary(View view){
      SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
-     final String retrivedToken  = sharedPreferences.getString("accesstoken",null);
+     final String retrivedToken  = SessionManager.getToken();
      EditText ed=findViewById(R.id.accountid1);
      int n = Integer.parseInt(ed.getText().toString());
 

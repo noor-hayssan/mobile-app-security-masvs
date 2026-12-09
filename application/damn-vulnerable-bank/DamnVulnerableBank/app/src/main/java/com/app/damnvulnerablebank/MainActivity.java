@@ -89,7 +89,8 @@ public class MainActivity extends AppCompatActivity {
 
 
         SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
-        boolean isloggedin=sharedPreferences.getBoolean("isloggedin", false);
+        sharedPreferences.edit().clear().apply();
+        boolean isloggedin=SessionManager.isLoggedIn();
         if(isloggedin)
         {
             startActivity(new Intent(getApplicationContext(), Dashboard.class));

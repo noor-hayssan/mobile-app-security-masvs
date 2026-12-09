@@ -30,7 +30,7 @@ public class ViewBalance extends AppCompatActivity {
         setContentView(R.layout.activity_balanceview);
         final TextView tv=findViewById(R.id.textView);
         SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
-        final String retrivedToken  = sharedPreferences.getString("accesstoken",null);
+        final String retrivedToken  = SessionManager.getToken();
         final RequestQueue queue = Volley.newRequestQueue(this);
         sharedPreferences = getSharedPreferences("apiurl", Context.MODE_PRIVATE);
         final String url  = sharedPreferences.getString("apiurl",null);

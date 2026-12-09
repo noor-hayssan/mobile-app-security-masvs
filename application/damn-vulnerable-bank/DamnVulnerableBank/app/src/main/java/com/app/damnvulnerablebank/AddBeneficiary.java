@@ -36,7 +36,7 @@ public class AddBeneficiary extends AppCompatActivity {
 
     public void addBeneficiary(View view){
         SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
-        final String retrivedToken  = sharedPreferences.getString("accesstoken",null);
+        final String retrivedToken  = SessionManager.getToken();
         EditText ed=findViewById(R.id.edt);
         final String edd=ed.getText().toString().trim();
         sharedPreferences = getSharedPreferences("apiurl", Context.MODE_PRIVATE);

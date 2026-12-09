@@ -85,8 +85,7 @@ public class BankLogin extends AppCompatActivity {
                             JSONObject obj = decryptedResponse.getJSONObject("data");
                             String accessToken=obj.getString("accessToken");
                             SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
-                            sharedPreferences.edit().putString("accesstoken",accessToken).apply();
-                            sharedPreferences.edit().putBoolean("isloggedin",true).apply();
+                            SessionManager.save(accessToken);
                             startActivity(new Intent(BankLogin.this, Dashboard.class));
 
                         } catch (JSONException e) {

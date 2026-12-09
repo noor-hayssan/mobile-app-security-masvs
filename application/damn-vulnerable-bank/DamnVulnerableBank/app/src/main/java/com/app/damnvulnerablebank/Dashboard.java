@@ -30,6 +30,7 @@ public class Dashboard extends AppCompatActivity {
 
 
     public void logout(View view){
+        SessionManager.clear();
         SharedPreferences pref = getApplicationContext().getSharedPreferences("jwt", MODE_PRIVATE);
         SharedPreferences.Editor editor = pref.edit();
         editor.putBoolean("isloggedin", false);

@@ -103,7 +103,7 @@ public class ViewBeneficiary extends AppCompatActivity  implements Badapter.OnIt
             @Override
             public Map getHeaders() throws AuthFailureError {
                 SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
-                final String retrivedToken = sharedPreferences.getString("accesstoken",null);
+                final String retrivedToken = SessionManager.getToken();
                 HashMap headers = new HashMap();
                 headers.put("Authorization","Bearer "+retrivedToken);
                 return headers;

@@ -76,6 +76,7 @@ public class ResetPassword extends AppCompatActivity {
                                 return;
                             }
                             getSharedPreferences("jwt", Context.MODE_PRIVATE).edit().clear().apply();
+                            SessionManager.clear();
                             Toast.makeText(getApplicationContext(), "Password changed successfully", Toast.LENGTH_SHORT).show();
                             startActivity(new Intent(ResetPassword.this, BankLogin.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
                             finish();
@@ -94,7 +95,7 @@ public class ResetPassword extends AppCompatActivity {
             @Override
             public Map getHeaders() throws AuthFailureError {
                 SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
-                final String retrivedToken  = sharedPreferences.getString("accesstoken",null);
+                final String retrivedToken  = SessionManager.getToken();
                 HashMap headers=new HashMap();
                 headers.put("Authorization","Bearer " + retrivedToken);
                 return headers;
