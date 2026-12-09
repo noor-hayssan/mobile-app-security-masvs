@@ -24,6 +24,11 @@ module.exports = function(sequelize, DataTypes) {
       allowNull: false,
       defaultValue: 10000
     },
+    session_version: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0
+    },
     is_admin: {
       type: DataTypes.BOOLEAN,
       allowNull: false,

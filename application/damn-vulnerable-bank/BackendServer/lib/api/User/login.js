@@ -29,6 +29,7 @@ router.post('/', decryptRequest, (req, res) => {
         if(data && typeof password === "string" && Buffer.byteLength(password, "utf8") <= 72 && bcrypt.compareSync(password, data.password)) {
             const accessToken = jwt.sign({
                 username: data.username,
+                session_version: data.session_version,
                 is_admin: data.is_admin
             }, process.env.JWT_SECRET, { algorithm: "HS256", expiresIn: "15m" });
             r.status = statusCodes.SUCCESS;

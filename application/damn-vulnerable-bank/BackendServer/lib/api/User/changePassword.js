@@ -35,13 +35,20 @@ router.post('/', [validateUserToken, decryptRequest], (req, res) => {
                 };
                 return res.json(encryptResponse(r));
             } else if (bcrypt.compareSync(current_password, user.password)) {
-                Model.users.update({
-                    password: bcrypt.hashSync(new_password, 12)
+                return Model.users.update({
+                    password: bcrypt.hashSync(new_password, 12),
+                    session_version: Model.users.sequelize.literal("session_version + 1")
                 }, {
                     where: {
-                        account_number: user.account_number
+                        account_number: user.account_number,
+                        password: user.password
                     }
-                }).then(() => {
+                }).then(([updated]) => {
+                    if (updated !== 1) {
+                        r.status = statusCodes.BAD_INPUT;
+                        r.data = { message: "Password change rejected" };
+                        return res.json(encryptResponse(r));
+                    }
                     r.status = statusCodes.SUCCESS;
                     r.data = {
                         "message": "Password changed successfully"

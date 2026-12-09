@@ -11,4 +11,6 @@ router.use('/register', register);
 router.use('/profile', profile);
 router.use("/change-password", changePassword);
 
+router.use("/logout", require("./logout"));
+
 module.exports = router;
