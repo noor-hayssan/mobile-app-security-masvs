@@ -33,9 +33,9 @@ public class Dashboard extends AppCompatActivity {
         SharedPreferences pref = getApplicationContext().getSharedPreferences("jwt", MODE_PRIVATE);
         SharedPreferences.Editor editor = pref.edit();
         editor.putBoolean("isloggedin", false);
-        editor.remove("jwt");
+        editor.remove("accesstoken");
         editor.apply();
-        startActivity(new Intent(getApplicationContext(), MainActivity.class));
+        startActivity(new Intent(getApplicationContext(), MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)); finish();
     }
     public void addBeneficiary(View v){
         startActivity(new Intent(getApplicationContext(), AddBeneficiary.class));
