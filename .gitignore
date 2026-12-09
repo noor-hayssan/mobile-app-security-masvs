@@ -1,0 +1,22 @@
+# Private configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+google-services.json
+*credentials*.txt
+# Generated files
+node_modules/
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.log
+# IDE files
+.idea/
+.vscode/
