@@ -69,10 +69,19 @@ public class ResetPassword extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
 
-                        Toast.makeText(getApplicationContext(),"Done", Toast.LENGTH_SHORT).show();
-                        SharedPreferences sharedPreferences = getSharedPreferences("jwt", Context.MODE_PRIVATE);
-                        sharedPreferences.edit().putBoolean("isloggedin", false).apply();
-                        startActivity(new Intent(ResetPassword.this, BankLogin.class));
+                        try {
+                            JSONObject result = new JSONObject(response.getString("enc_data"));
+                            if (result.getJSONObject("status").getInt("code") != 200) {
+                                Toast.makeText(getApplicationContext(), "Password change rejected", Toast.LENGTH_SHORT).show();
+                                return;
+                            }
+                            getSharedPreferences("jwt", Context.MODE_PRIVATE).edit().clear().apply();
+                            Toast.makeText(getApplicationContext(), "Password changed successfully", Toast.LENGTH_SHORT).show();
+                            startActivity(new Intent(ResetPassword.this, BankLogin.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+                            finish();
+                        } catch (JSONException e) {
+                            Toast.makeText(getApplicationContext(), "Invalid server response", Toast.LENGTH_SHORT).show();
+                        }
 
 
                     }
