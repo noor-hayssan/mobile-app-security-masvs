@@ -16,6 +16,12 @@ var { encryptResponse, decryptRequest } = require("../../../middlewares/crypt");
 router.post("/", [validateUserToken, decryptRequest], (req, res) => {
     var r = new Response();
     let beneficiary_account_number = req.body.account_number;
+    if (!/^[0-9]{6}$/.test(String(beneficiary_account_number)) || !Number.isSafeInteger(Number(beneficiary_account_number))) {
+        r.status = statusCodes.BAD_INPUT;
+        r.data = { message: "Invalid account number" };
+        return res.json(encryptResponse(r));
+    }
+    beneficiary_account_number = Number(beneficiary_account_number);
     let { account_number } = req;
 
     if (account_number == beneficiary_account_number) {
@@ -63,14 +69,14 @@ router.post("/", [validateUserToken, decryptRequest], (req, res) => {
                 return res.json(encryptResponse(r));
             }).catch((err) => {
                 r.status = statusCodes.SERVER_ERROR;
-                r.data = err;
+                r.data = { message: "Request failed" };
                 return res.json(encryptResponse(r));
             });
         }
 
     }).catch((err) => {
         r.status = statusCodes.SERVER_ERROR;
-        r.data = err;
+        r.data = { message: "Request failed" };
         return res.json(encryptResponse(r));
     });
 });
