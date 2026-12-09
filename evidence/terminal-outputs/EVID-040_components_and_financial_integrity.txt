@@ -1,0 +1,48 @@
+EVID-040 - Android Components and Financial Integrity Audit
+
+1. Android components
+- SendMoney and ViewBalance are explicitly exported.
+- CurrencyRates accepts external links.
+- No explicit local session-state validation in SendMoney or ViewBalance.
+- Unauthorized access has not been demonstrated.
+
+2. WebView
+- Externally supplied URL loaded without validation.
+- JavaScript enabled.
+- No explicit navigation allowlist.
+- Original source already contained these weaknesses.
+- Runtime impact has not been demonstrated.
+
+3. Transaction authorization
+- Local biometric authentication is implemented.
+- Backend validates JWT, balance and approved beneficiary.
+- No additional transaction-bound authorization.
+- Biometric bypass has not been demonstrated.
+
+4. Financial integrity
+- No strict positive amount validation.
+- Unsafe SQL expression construction.
+- No explicit atomic database transaction.
+- No explicit concurrency protection in transfer processing.
+- No database CHECK constraints for positive amounts or nonnegative balances.
+
+5. Runtime database baseline
+Total accounts: 7
+Negative balances: 0
+Invalid transaction amounts: 0
+Total transactions: 5
+Total bank balance: 70000
+
+6. Limitations
+- No unauthorized transfer demonstrated.
+- No SQL injection demonstrated.
+- No financial loss or concurrent transfer anomaly demonstrated.
+- Database baseline obtained using read-only queries.
+
+7. Remediation objectives
+- Restrict exported banking components.
+- Validate WebView destinations.
+- Enforce server-side transaction authorization.
+- Validate amounts and use safe database operations.
+- Implement atomic transfers and concurrency protection.
+- Add database integrity constraints.
