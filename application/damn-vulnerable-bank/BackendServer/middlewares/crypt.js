@@ -1,60 +1,21 @@
-const Model = require("../models/index");
-const Response = require('../lib/Response');
+const Response = require("../lib/Response");
 const statusCodes = require("../lib/statusCodes");
 
-const SECRET = 'amazing';
-const SECRET_LENGTH = SECRET.length;
+const encryptResponse = (input) => ({ enc_data: input.toString() });
 
-const operate = (input) => {
-  let result = "";
-  for (let i in input) {
-    result += String.fromCharCode(input.charCodeAt(i)^SECRET.charCodeAt(i%SECRET_LENGTH));
-  }
-  return result;
-}
-
-const decrypt = (encodedInput) => {  
-  let input = Buffer.from(encodedInput, 'base64').toString();
-  let dec = operate(input);
-  return dec;
-}
-
-const encrypt = (input) => {
-  let enc = operate(input.toString());
-  let b64 = Buffer.from(enc).toString('base64');
-  return b64;
-}
-
-/**
- * Encryption middleware
- * This middleware encrypts server response before forwarding to client
- * @return                           - Calls the next function on success
- */
-const encryptResponse = (input) => {
-  let b64 = encrypt(input);
-  return {
-    "enc_data": b64
-  };
-}
-
-/**
- * Decryption middleware
- * This middleware decrypts user data after authorization check
- * @return                           - Calls the next function on success
- */
-const decryptRequest = function(req, res, next) {
-  var r = new Response();
-  try {
-    req.body = JSON.parse(decrypt(req.body.enc_data));
-    next();
-  } catch(err) {
-    r.status = statusCodes.BAD_INPUT;
-    r.data = err;
-    return res.json(r);
-  }
+const decryptRequest = (req, res, next) => {
+    try {
+        if (!req.body || typeof req.body.enc_data !== "string") throw new Error("Invalid request");
+        const data = JSON.parse(req.body.enc_data);
+        if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Invalid request");
+        req.body = data;
+        return next();
+    } catch (err) {
+        const r = new Response();
+        r.status = statusCodes.BAD_INPUT;
+        r.data = { message: "Invalid request" };
+        return res.json(encryptResponse(r));
+    }
 };
 
-module.exports =  {
-    encryptResponse,
-    decryptRequest
-}
+module.exports = { encryptResponse, decryptRequest };
