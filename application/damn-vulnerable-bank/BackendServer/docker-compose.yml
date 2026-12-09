@@ -1,20 +1,40 @@
-version: '3'
-
 services:
   api:
     build: .
-    restart: always
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${HTTPS_PORT:-3443}:3000"
+    environment:
+      DB_HOST: mysql
+      DB_NAME: dvba
+      DB_USER: dvbank_app
+      DB_PASSWORD: ${DB_PASSWORD:?Required}
+      JWT_SECRET: ${JWT_SECRET:?Required}
+      TLS_KEY: /tls/server.key
+      TLS_CERT: /tls/server.crt
+    volumes:
+      - "${TLS_DIR:?Required}:/tls:ro"
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
   mysql:
-      image: mysql:8.0.21
-      restart: always
-      command: --default-authentication-plugin=mysql_native_password
-      environment:
-          MYSQL_ROOT_PASSWORD: 'password'
-          MYSQL_PASSWORD: 'password'
-          MYSQL_DATABASE: 'dvba'
-      volumes:
-        - ./database:/docker-entrypoint-initdb.d
+    build:
+      context: .
+      dockerfile: Dockerfile.mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Required}
+      MYSQL_DATABASE: dvba
+      MYSQL_USER: dvbank_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Required}
+    volumes:
+      - bank_data:/var/lib/mysql
+      - ./database/000_schema.sql:/docker-entrypoint-initdb.d/000_schema.sql:ro
+      - ./database/migrations/001_integrity.sql:/docker-entrypoint-initdb.d/001_integrity.sql:ro
+      - ./database/migrations/002_session_version.sql:/docker-entrypoint-initdb.d/002_session_version.sql:ro
+      - ./database/003_privileges.sql:/docker-entrypoint-initdb.d/003_privileges.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  bank_data:

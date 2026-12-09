@@ -5,3 +5,8 @@ node_modules
 *.log
 *.sql
 output.pdf
+
+# Private TLS material
+tls/
+*.key
+*.pem
