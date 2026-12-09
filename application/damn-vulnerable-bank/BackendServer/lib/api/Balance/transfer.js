@@ -83,7 +83,7 @@ router.post('/', [validateUserToken, decryptRequest], (req, res) => {
                 }).catch((err) => {
                     r.status = statusCodes.SERVER_ERROR;
                     r.data = {
-                        "message": err.toString()
+                        "message": "Request failed"
                     };
                     return res.json(encryptResponse(r));
                 });
@@ -104,7 +104,7 @@ router.post('/', [validateUserToken, decryptRequest], (req, res) => {
     }).catch((err) => {
         r.status = statusCodes.SERVER_ERROR;
         r.data = {
-            "message": err.toString()
+            "message": "Request failed"
         };
         res.json(encryptResponse(r));
     });

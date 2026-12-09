@@ -30,7 +30,7 @@ router.post('/', decryptRequest, (req, res) => {
             const accessToken = jwt.sign({
                 username: data.username,
                 is_admin: data.is_admin
-            }, "secret");
+            }, process.env.JWT_SECRET, { algorithm: "HS256", expiresIn: "15m" });
             r.status = statusCodes.SUCCESS;
             r.data = {
                 "accessToken": accessToken
@@ -46,7 +46,7 @@ router.post('/', decryptRequest, (req, res) => {
     }).catch((err) => {
         r.status = statusCodes.SERVER_ERROR;
         r.data = {
-            "message": err.toString()
+            "message": "Request failed"
         };
         return res.json(encryptResponse(r));
     });

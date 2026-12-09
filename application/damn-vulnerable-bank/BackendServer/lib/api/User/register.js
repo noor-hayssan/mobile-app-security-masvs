@@ -19,6 +19,7 @@ router.post('/', decryptRequest, (req, res) => {
     var r = new Response();
     let username = req.body.username;
     let password = req.body.password;
+    if (typeof username !== "string" || username.trim().length === 0 || typeof password !== "string" || password.length < 8 || password.length > 128) { r.status = statusCodes.BAD_INPUT; r.data = { message: "Invalid credentials" }; return res.json(encryptResponse(r)); }
     let account_number = Math.random() * 888888 + 111111;
     
     Model.users.findAll({
@@ -48,7 +49,7 @@ router.post('/', decryptRequest, (req, res) => {
                 }).catch((err) => {
                     r.status = statusCodes.SERVER_ERROR;
                     r.data = {
-                        "message": err.toString()
+                        "message": "Request failed"
                     };
                     res.json(encryptResponse(r));
                 });
@@ -63,7 +64,7 @@ router.post('/', decryptRequest, (req, res) => {
     }).catch((err) => {
         r.status = statusCodes.SERVER_ERROR;
         r.data = {
-            "message": err.toString()
+            "message": "Request failed"
         };
         return res.json(encryptResponse(r));
     });

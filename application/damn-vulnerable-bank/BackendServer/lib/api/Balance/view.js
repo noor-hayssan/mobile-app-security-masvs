@@ -35,7 +35,7 @@ router.post('/', validateUserToken, (req, res) => {
     }).catch((err) => {
         r.status = statusCodes.SERVER_ERROR;
         r.data = {
-            "message": err.toString()
+            "message": "Request failed"
         };
         res.json(encryptResponse(r));;
     });

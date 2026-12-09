@@ -25,11 +25,11 @@ const validateUserToken = function(req, res, next) {
       return res.json(encryptResponse(r));
   }
 
-  jwt.verify(token, "secret", (err, data) => {
+  jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"], maxAge: "15m" }, (err, data) => {
       if (err) {
           r.status = statusCodes.FORBIDDEN;
           r.data = {
-              "message": err.toString()
+              "message": "Request failed"
           }
           return res.json(encryptResponse(r));
       }
@@ -40,12 +40,13 @@ const validateUserToken = function(req, res, next) {
           },
           attributes: ["account_number"]
       }).then((data) => {
+          if (!data) { r.status = statusCodes.NOT_AUTHORIZED; r.data = { message: "Not authorized" }; return res.json(encryptResponse(r)); }
           req.account_number = data.account_number;
           next();
       }).catch((err) => {
         r.status = statusCodes.SERVER_ERROR;
         r.data = {
-            "message": err.toString()
+            "message": "Request failed"
         };
         return res.json(encryptResponse(r));
     });
@@ -74,11 +75,11 @@ const validateAdminToken = function(req, res, next) {
         return res.json(encryptResponse(r));
     }
   
-    jwt.verify(token, "secret", (err, data) => {
+    jwt.verify(token, process.env.JWT_SECRET, { algorithms: ["HS256"], maxAge: "15m" }, (err, data) => {
         if (err) {
             r.status = statusCodes.FORBIDDEN;
             r.data = {
-                "message": err.toString()
+                "message": "Request failed"
             }
             return res.json(encryptResponse(r));
         }
@@ -89,6 +90,7 @@ const validateAdminToken = function(req, res, next) {
             },
             attributes: ["account_number", "is_admin"]
         }).then((data) => {
+          if (!data) { r.status = statusCodes.NOT_AUTHORIZED; r.data = { message: "Not authorized" }; return res.json(encryptResponse(r)); }
             req.account_number = data.account_number;
             if (!data.is_admin) {
                 r.status = statusCodes.FORBIDDEN;
@@ -102,7 +104,7 @@ const validateAdminToken = function(req, res, next) {
         }).catch((err) => {
             r.status = statusCodes.SERVER_ERROR;
             r.data = {
-                "message": err.toString()
+                "message": "Request failed"
             };
             return res.json(encryptResponse(r));
         });

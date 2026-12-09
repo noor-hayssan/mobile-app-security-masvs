@@ -64,7 +64,7 @@ router.post('/', [validateAdminToken, decryptRequest], (req, res) => {
         console.log()
         r.status = statusCodes.SERVER_ERROR;
         r.data = {
-            "message": err.toString()
+            "message": "Request failed"
         };
         res.json(encryptResponse(r));
     });

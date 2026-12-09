@@ -15,7 +15,8 @@ module.exports = function(sequelize, DataTypes) {
         },
         amount: {
             type: DataTypes.INTEGER,
-            allowNull: false
+            allowNull: false,
+            validate: { isInt: true, min: 1 }
         }
     }, {
         timestamps: false
