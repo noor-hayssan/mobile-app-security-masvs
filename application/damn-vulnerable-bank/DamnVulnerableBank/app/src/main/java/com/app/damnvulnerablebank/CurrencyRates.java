@@ -17,44 +17,19 @@ public class CurrencyRates extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_currencyrates);
-        Bundle extras = getIntent().getExtras();
-        if(extras == null){
-            WebView vulnerable =(WebView) findViewById(R.id.loads);
-            WebSettings webSettings = vulnerable.getSettings();
-            webSettings.setJavaScriptEnabled(true);
-            webSettings.setDomStorageEnabled(true);
-            vulnerable.setWebChromeClient(new WebChromeClient());
-            WebViewClientImpl webViewClient = new WebViewClientImpl(this);
-            vulnerable.setWebViewClient(webViewClient);
-            vulnerable.loadUrl("https://www.xe.com/"); }
-
-        else{
-            getToken =getIntent().getData().getQueryParameter("url");
-            WebView vulnerable =(WebView) findViewById(R.id.loads);
-            WebSettings webSettings = vulnerable.getSettings();
-            webSettings.setJavaScriptEnabled(true);
-            webSettings.setDomStorageEnabled(true);
-            vulnerable.setWebChromeClient(new WebChromeClient());
-            WebViewClientImpl webViewClient = new WebViewClientImpl(this);
-            vulnerable.setWebViewClient(webViewClient);
-            vulnerable.loadUrl(getToken);}
+        WebView web = (WebView) findViewById(R.id.loads);
+        WebSettings settings = web.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                android.net.Uri uri = android.net.Uri.parse(url);
+                return !("https".equals(uri.getScheme()) && "www.xe.com".equalsIgnoreCase(uri.getHost()));
+            }
+        });
+        web.loadUrl("https://www.xe.com/");
     }
-}
-
-
-
-class WebViewClientImpl extends WebViewClient {
-
-    private Activity activity = null;
-
-    public WebViewClientImpl(Activity activity) {
-        this.activity = activity;
-    }
-
-    @Override
-    public boolean shouldOverrideUrlLoading(WebView webView, String url) {
-        return false;
-
-    }
-
 }
